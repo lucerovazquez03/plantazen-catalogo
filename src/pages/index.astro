@@ -155,7 +155,11 @@ dialog::backdrop{background:rgba(21,38,26,.52);backdrop-filter:blur(3px)}
 .product-detail{display:grid;grid-template-columns:1.08fr .92fr;gap:25px;padding:22px;align-items:start}
 .gallery{min-width:0;display:flex;gap:8px;flex-direction:row-reverse}
 .main-photo{position:relative;min-width:0;flex:1;aspect-ratio:3/4;background:var(--soft);border-radius:12px;overflow:hidden}
-.main-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.main-photo img{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:1;opacity:0;transition:opacity .18s ease}
+.main-photo img.is-ready{opacity:1}
+.photo-skeleton{position:absolute;inset:0;background:linear-gradient(110deg,#eef3ec 8%,#f7faf5 18%,#eef3ec 33%);background-size:200% 100%;animation:shimmer 1.1s linear infinite}
+.photo-skeleton.hidden{display:none}
+@keyframes shimmer{to{background-position-x:-200%}}
 .thumbs{display:flex;flex-direction:column;gap:6px;max-height:480px;overflow:auto;scrollbar-width:thin}
 .thumb{width:47px;height:62px;flex:none;padding:0;border:2px solid transparent;border-radius:6px;background:var(--soft);overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -293,7 +297,8 @@ dialog::backdrop{background:rgba(21,38,26,.52);backdrop-filter:blur(3px)}
     <div class="product-detail">
       <div class="gallery" id="gallery">
         <div class="main-photo">
-          <img id="full" alt="">
+          <div class="photo-skeleton" id="photo-skeleton" aria-hidden="true"></div>
+          <img id="full" alt="" decoding="async">
           <button class="arrow prev" id="prev" type="button" aria-label="Foto anterior">‹</button>
           <button class="arrow next" id="next" type="button" aria-label="Foto siguiente">›</button>
         </div>
@@ -456,13 +461,31 @@ function render(){
   if (typeof revealCards === 'function') revealCards();
 }
 
+function setMainLoading(loading){
+  $('photo-skeleton').classList.toggle('hidden', !loading);
+  $('full').classList.toggle('is-ready', !loading && !!$('full').getAttribute('src'));
+}
 function showPhoto(){
   if(!current) return;
   const photos = currentPhotos(current);
   if(!photos.length) return;
   const n = photos[photoIndex];
-  $('full').src = BASE + 'photos/' + n + '.jpg';
-  $('full').alt = current.name + ' · foto ' + (photoIndex+1);
+  const img = $('full');
+  const nextSrc = BASE + 'photos/' + n + '.webp';
+  // reset stale image immediately
+  img.classList.remove('is-ready');
+  $('photo-skeleton').classList.remove('hidden');
+  img.alt = current.name + ' · foto ' + (photoIndex+1);
+  if (img.getAttribute('src') !== nextSrc) {
+    img.removeAttribute('src');
+    // force browser to clear previous render
+    img.onload = () => { img.classList.add('is-ready'); $('photo-skeleton').classList.add('hidden'); };
+    img.onerror = () => { img.classList.add('is-ready'); $('photo-skeleton').classList.add('hidden'); };
+    img.src = nextSrc;
+  } else {
+    // same src (rare) - ensure visible
+    img.classList.add('is-ready'); $('photo-skeleton').classList.add('hidden');
+  }
   $('prev').hidden = $('next').hidden = photos.length < 2;
   [...$('thumbs').children].forEach((b,i)=>b.setAttribute('aria-current', String(i===photoIndex)));
 }
@@ -476,11 +499,15 @@ function renderGallery(){
   $('thumbs').replaceChildren();
   if (photos.length > 1) for (const [i,n] of photos.entries()) {
     const b = el('button','thumb'); b.type='button'; b.setAttribute('aria-label','Ver foto '+(i+1));
-    const img = el('img'); img.src = BASE + 'photos/' + n + '.webp'; img.alt=''; b.append(img);
+    const img = el('img'); img.src = BASE + 'photos/' + n + '.webp'; img.alt=''; img.loading='lazy'; img.decoding='async'; b.append(img);
     b.addEventListener('click', ()=>{ photoIndex=i; showPhoto(); }); $('thumbs').append(b);
   }
   photoIndex = 0;
-  if (photos.length) showPhoto();
+  if (photos.length) {
+    showPhoto();
+  } else {
+    const img=$('full'); img.removeAttribute('src'); img.classList.remove('is-ready'); $('photo-skeleton').classList.add('hidden');
+  }
 }
 
 function renderVariants(){
