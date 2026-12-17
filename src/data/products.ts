@@ -30,5 +30,6 @@ export const products: Product[] = [
   { "id": "p22", "name": "Monstera Deliciosa grande", "pot": "Venecia N.º 21 · rosa", "care": "Luz indirecta brillante. Regá cuando se seque la parte superior y evitá el agua acumulada.", "photos": [105, 106, 107, 108], "note": "", "priceCents": 3435250, "available": 1 },
   { "id": "p24", "name": "Ficus Benjamina variegado", "pot": "París N.º 18", "care": "Luz indirecta abundante. Regá al secarse la capa superior y mantené una ubicación estable.", "photos": [31, 26], "note": "", "priceCents": 1843625, "available": 1 },
   { "id": "p25", "name": "Palo de agua", "pot": "Rotomoldeada N.º 20 · blanca", "care": "Luz indirecta, sin sol fuerte. Dejá secar parcialmente el sustrato antes de regar.", "photos": [33, 32], "note": "", "priceCents": 1986250, "available": 1 },
-  { "id": "p27", "name": "Peperomia + Singonio Milk Confetti", "pot": "Maceta de cerámica rosa", "care": "Luz indirecta. Regá cuando se seque la capa superior; evitá encharcar.", "photos": [109, 110, 111, 112], "note": "", "priceCents": 2283750, "available": 1 }
+  { "id": "p23", "name": "Peperomia", "pot": "Maceta de cerámica rosa", "care": "Luz indirecta. Dejá secar parcialmente el sustrato entre riegos; evitá el exceso de agua.", "photos": [109, 110], "note": "", "priceCents": 1758750, "available": 1 },
+  { "id": "p26", "name": "Singonio Milk Confetti", "pot": "Maceta de cerámica rosa", "care": "Buena luz indirecta. Regá al secarse la capa superior; evitá el encharcamiento.", "photos": [111, 112], "note": "", "priceCents": 2283750, "available": 1 }
 ];
