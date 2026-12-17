@@ -1,115 +1,53 @@
-# Planta Zen - web
+# Planta Zen - catálogo web
 
-Sitio estático de catálogo para **Planta Zen** (CABA, Argentina).  
-Stack: [Astro](https://astro.build) (static) + CSS + JS vanilla para el carrito.  
-Sin backend, sin base de datos, sin pagos online.
+Sitio estático del catálogo real de **Planta Zen** (Colegiales, CABA).  
+Portado al diseño original de la marca (HTML/CSS/JS) sobre **Astro** para deploy estático en **GitHub Pages**.
 
-## Qué hace
+- Repo: `https://github.com/lucerovazquez03/plantazen-catalogo`
+- URL esperada (GitHub Pages): `https://lucerovazquez03.github.io/plantazen-catalogo/`
 
-- Catálogo de plantas (data-driven).
-- Carrito en el navegador (agregar/quitar/cantidad, persiste en `localStorage`).
-- Botón **"Enviar pedido por WhatsApp"** que abre WhatsApp con el mensaje prearmado (productos, cantidades, precios, total).
-- Contacto/redes: **solo Instagram y WhatsApp**.
+## Qué incluye
 
-## Datos reales configurados
+- Catálogo real: 18 presentaciones (datos de `src/data/products.ts`, fotos en `public/photos/`).
+- Diseño original: hero, buscador, orden, grilla, modal con galería, sección "También disponibles".
+- Carrito client-side (agregar/quitar/cantidad, total, persiste en `localStorage`).
+- **Enviar pedido por WhatsApp** con mensaje prearmado (producto, maceta, cantidad, precio, total, nombre/entrega).
+- Contacto: **solo Instagram + WhatsApp** (sin Facebook).
 
-- WhatsApp: `11 2350 0656` (link: `https://wa.me/5491123500656`)
-- Instagram: `@plantazen.shop` (`https://instagram.com/plantazen.shop`)
+## Datos reales
 
-> Se pueden cambiar en `src/data/site.ts`.
+- WhatsApp: `11 2350 0656` → `https://wa.me/5491123500656`
+- Instagram: `@plantazen.shop` → `https://www.instagram.com/plantazen.shop/`
+- Config editable en `src/data/site.ts`.
 
-## Requisitos
-
-- Node.js 18+ (probado con Node 20+)
-- npm
-
-## Correr en local
+## Desarrollo
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:4321/plantazen-catalogo/
+npm run build    # genera dist/
+npm run preview
 ```
 
-Abrí `http://localhost:4321/plantazen-web/` (o la URL que muestre Astro).
+## Deploy (GitHub Pages)
 
-## Build
+- Workflow: `.github/workflows/deploy.yml` (GitHub Actions, `withastro/action@v3`).
+- `astro.config.mjs` ya configurado para:
+  - `site: 'https://lucerovazquez03.github.io'`
+  - `base: '/plantazen-catalogo/'`
+- En GitHub: **Settings → Pages → Source: GitHub Actions**.
+- Push a `main` dispara el deploy.
 
-```bash
-npm run build
-npm run preview   # opcional, para ver el build local
-```
+## Editar catálogo
 
-La salida estática queda en `dist/`.
+Editar `src/data/products.ts`:
+- `id`: único
+- `name`, `pot`, `priceCents` (centavos ARS), `care`, `note`
+- `photos`: números de fotos en `public/photos/` (debe existir `N.webp` y `N.jpg`)
+- `available`
 
-## Deploy a GitHub Pages
+Fotos: colocar pares `N.jpg` y `N.webp` en `public/photos/`.
 
-El repo incluye un workflow en `.github/workflows/deploy.yml` (Astro oficial).
+## Nota
 
-1. Subí el proyecto a un repo de GitHub (rama `main`).
-2. En GitHub: **Settings → Pages → Source: GitHub Actions**.
-3. Ajustá `astro.config.mjs` con los datos reales del repo:
-   ```js
-   export default defineConfig({
-     output: 'static',
-     site: 'https://<TU_USUARIO>.github.io',
-     base: '/<NOMBRE_DEL_REPO>/',   // ej: '/plantazen-web/'
-   });
-   ```
-4. Hacé push a `main`. El workflow construye y publica.
-
-> Si usás dominio propio o un site `usuario.github.io` (sin subcarpeta), podés quitar `base` o poner `base: '/'` y ajustar `site`.
-
-## Cómo editar contenido
-
-### Datos del sitio (WhatsApp / Instagram / nombre)
-Editar `src/data/site.ts`:
-- `whatsappNumber`: formato internacional sin `+` ni espacios (ej. `5491123500656`).
-- `instagramHandle` y `instagramUrl`.
-- nombre, tagline, ciudad, moneda.
-
-### Agregar / editar plantas
-Editar `src/data/products.ts`. Cada producto tiene:
-
-```ts
-{
-  id: 'monstera-deliciosa',      // único, en minúsculas y guiones
-  name: 'Monstera Deliciosa',
-  price: 25000,                    // ARS (número)
-  description: 'Descripción corta.',
-  image: 'https://...jpg',         // URL de imagen (Unsplash o propia)
-  category: 'Interior',
-  available: true,                 // false = muestra "Sin stock"
-}
-```
-
-Para agregar una planta: copiar un objeto, cambiar `id` y los datos.
-
-### Imágenes
-Por ahora se usan imágenes de Unsplash como placeholders. Para usar imágenes propias:
-- ponerlas en `public/images/` y referenciarlas como `/plantazen-web/images/nombre.jpg` (respetando `base`), o
-- usar URLs absolutas.
-
-## Estructura
-
-```
-src/
-  data/
-    site.ts        # config (WhatsApp, Instagram, nombre)
-    products.ts    # catálogo de plantas
-  layouts/
-    Layout.astro   # layout base + meta/fonts
-  pages/
-    index.astro    # página principal + carrito (JS)
-  styles/
-    global.css     # estilos
-public/
-  favicon.svg
-.github/workflows/deploy.yml
-```
-
-## Notas
-
-- El carrito guarda en `localStorage` (clave `plantazen_cart`).
-- El mensaje de WhatsApp se arma en el cliente y se abre con `wa.me`.
-- No hay pagos automáticos: el cierre se coordina por WhatsApp.
-- Próximo paso: portar el diseño final que envíe la dueña sobre esta base.
+Sin backend, sin pagos online. El pedido se coordina por WhatsApp.

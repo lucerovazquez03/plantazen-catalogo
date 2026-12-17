@@ -2,50 +2,56 @@
 
 ## Estado
 - **Fecha:** 2026-12-17
-- **Estado:** base funcional lista (MVP estático). Pendiente portar el diseño final de la dueña.
-- **Stack:** Astro 4 (static output), CSS, JS vanilla. Sin backend/DB/pagos.
-- **Deploy target:** GitHub Pages (gratis) vía `.github/workflows/deploy.yml`.
+- **Estado:** diseño real portado a Astro + carrito/WhatsApp integrado + build OK. **Commit local listo; push a GitHub pendiente por falta de auth de gh/git en este entorno.**
+- **Repo destino:** https://github.com/lucerovazquez03/plantazen-catalogo (público)
+- **URL esperada (Pages):** https://lucerovazquez03.github.io/plantazen-catalogo/
 
-## Decisiones
-- Sitio 100% estático (`output: 'static'`) para GitHub Pages/costo cero.
-- Catálogo data-driven en `src/data/products.ts` (agregar plantas editando un archivo).
-- Config de contacto/redes centralizada en `src/data/site.ts`.
-- Carrito client-side (vanilla JS embebido en `index.astro`), persiste en `localStorage` (`plantazen_cart`).
-- Checkout = botón que abre WhatsApp con mensaje prearmado (sin pago online, sin integración).
-- Redes/contacto: **solo Instagram y WhatsApp** (sin Facebook).
-- Imágenes placeholder: Unsplash (reemplazar por fotos reales cuando haya).
+## Qué se hizo
+- Se tomó el diseño real desde `/tmp/opencode/plantazen-zip/contents/Planta_Zen_Catalogo/catalogo/` (index.html + catalog.js + photos).
+- Se portó a Astro estático manteniendo estética/estructura (hero, buscador/orden, grid, modal galería, "También disponibles", footer).
+- Se usaron los 18 productos reales de `catalog.js` (precios en centavos ARS, formato es-AR).
+- Se copiaron las 39 fotos (78 archivos jpg+webp) a `public/photos/`.
+- Se integró carrito client-side (agregar, cantidad, quitar, total, localStorage `plantazen_cart`).
+- CTA principal: **Enviar pedido por WhatsApp** (`wa.me/5491123500656`) con mensaje URL-encoded:
+  - `Hola Planta Zen! Quiero pedir:`
+  - `- {nombre} ({maceta}) x{qty} ($precio)`
+  - `Total: $total`
+  - `Nombre:` / `Entrega/retiro:`
+- "Copiar consulta" queda como acción secundaria en el modal.
+- Contacto/redes: **solo Instagram + WhatsApp** (sin Facebook).
+- `astro.config.mjs` configurado para GitHub Pages del repo real (`site` + `base=/plantazen-catalogo/`).
+- Workflow `.github/workflows/deploy.yml` listo.
 
-## Contacto / redes (reales)
-- **WhatsApp:** 11 2350 0656
-  - wa.me: `https://wa.me/5491123500656`
-  - Número en config (formato API): `5491123500656`
-- **Instagram:** `@plantazen.shop`
-  - URL: `https://instagram.com/plantazen.shop`
+## Datos reales
+- WhatsApp: 11 2350 0656 (`5491123500656`) https://wa.me/5491123500656
+- Instagram: @plantazen.shop https://www.instagram.com/plantazen.shop/
 
-## Cómo agregar un producto
-1. Abrir `src/data/products.ts`.
-2. Copiar un objeto del array y editar:
-   - `id`: único, slug (ej. `potus-limon`)
-   - `name`, `price` (ARS, número), `description`, `image` (URL), `category`, `available` (true/false)
-3. Guardar y hacer build/deploy.
+## Build
+- `npm install` OK
+- `npm run build` OK (Astro static, `dist/` generado)
 
-## Cómo cambiar WhatsApp / Instagram
-Editar `src/data/site.ts` (`whatsappNumber`, `instagramHandle`, `instagramUrl`). La UI y el checkout leen de ahí.
+## Git / Deploy
+- Git inicializado, commit creado en `main`:
+  - `36d6b5f Planta Zen: catalogo real + carrito WhatsApp + deploy GitHub Pages`
+- Remote configurado: `origin https://github.com/lucerovazquez03/plantazen-catalogo.git`
+- **Push bloqueado en este entorno**: `gh auth status` = no autenticado; `git push` falla con "Invalid username or token / Password authentication is not supported".
+- Pages no pudo activarse por falta de auth.
 
-## Cómo correr / build
+### Comandos para completar (ejecutar con sesión autenticada)
 ```bash
-npm install
-npm run dev      # desarrollo
-npm run build    # genera dist/
-npm run preview  # sirve dist/
+cd /home/linsaftw/proyectos/plantazen-web
+# opción A: autenticar gh y pushear
+gh auth login
+git push -u origin main
+
+# activar Pages (Source = GitHub Actions)
+gh api -X POST repos/lucerovazquez03/plantazen-catalogo/pages -f build_type=workflow || \
+gh api -X PUT repos/lucerovazquez03/plantazen-catalogo/pages -f build_type=workflow
 ```
 
-## Deploy (GitHub Pages)
-- Ajustar `site` y `base` en `astro.config.mjs` al repo real.
-- GitHub repo → Settings → Pages → Source: GitHub Actions.
-- Push a `main` (workflow: `.github/workflows/deploy.yml`).
+Alternativa: pushear con credenciales Git válidas (PAT/SSH) al remote ya configurado.
 
 ## Siguiente paso
-- Recibir el **diseño final** de la dueña y portarlo sobre esta base (manteniendo catálogo data-driven, carrito y checkout por WhatsApp, solo IG+WhatsApp).
-- Reemplazar fotos placeholder por fotos reales de las plantas.
-- Confirmar precios/nombres/stock reales.
+- Completar push + activar Pages.
+- Verificar sitio en https://lucerovazquez03.github.io/plantazen-catalogo/
+- Confirmar stock/precios/fotos finales con la dueña.
