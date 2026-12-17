@@ -17,474 +17,527 @@ const waHello = `https://wa.me/${waNumber}?text=${encodeURIComponent('Hola Plant
 <meta name="theme-color" content="#f9faf7">
 <meta name="description" content={siteConfig.description}>
 <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-<title>Planta Zen | Catálogo de plantas</title>
+<title>Planta Zen · Catálogo de plantas</title>
 <style is:global>
-:root{color-scheme:light;--ink:#20382a;--muted:#5e6b60;--line:#dce2d8;--paper:#f9faf7;--white:#fff;--green:#284d38;--soft:#eef3eb;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--sans);font-size:16px;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}button,input,select{font:inherit;color:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}a{color:inherit;text-decoration:none}img{display:block}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #779b71;outline-offset:3px}.wrap{width:min(1260px,100% - 64px);margin-inline:auto}
-header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.96);backdrop-filter:saturate(120%) blur(8px);position:sticky;top:0;z-index:30}.top{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:20px}.wordmark{font-family:var(--serif);font-size:29px;letter-spacing:-1.3px;line-height:1.1;font-weight:500;color:#1f3528}.wordmark em{font-weight:400;color:#3a5a45}.nav{display:flex;gap:14px;align-items:center}.nav a,.nav button{font-size:14px;font-weight:600}.nav-link{color:var(--ink);padding:6px 2px}.nav-link:hover{color:var(--green)}.nav-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px 15px;color:var(--ink)}.nav-btn:hover{background:var(--soft)}.cart-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #b9cabb;background:var(--soft);color:var(--green);border-radius:6px;padding:9px 14px;font-weight:700}.cart-btn:hover{background:#e6eee3}.cart-count{min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--green);color:#fff;font-size:11px;line-height:20px;text-align:center;display:none}.cart-count.show{display:inline-block}
-.intro{padding:48px 0 32px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.2vw,60px);letter-spacing:-2px;line-height:1.08;margin:0 0 12px;color:#1e3428}.intro p{margin:0;color:var(--muted);font-size:16px;max-width:560px}.intro .location{text-align:right;white-space:nowrap;color:var(--green);font-size:14px;font-weight:500;line-height:1.7;padding-bottom:4px}
-.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0 22px}.find{flex:1;max-width:480px;position:relative}.find input{height:46px;width:100%;border:1px solid var(--line);background:#fff;padding:11px 16px;border-radius:6px;font-size:16px}.find input::placeholder{color:#6d776d}.sort{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:14px;color:var(--muted)}.sort select{height:46px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 29px 8px 12px;max-width:210px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#55665a 50%),linear-gradient(135deg,#55665a 50%,transparent 50%);background-position:calc(100% - 15px) 20px,calc(100% - 10px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}.result-line{font-size:14px;color:var(--muted);margin:0 0 15px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px;row-gap:38px}.product{min-width:0;display:flex;flex-direction:column}.photo{position:relative;display:block;aspect-ratio:3/4;width:100%;padding:0;overflow:hidden;border:0;border-radius:7px;background:#e8ebe4}.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s ease}.photo:hover img{transform:scale(1.035)}.photo .count{position:absolute;right:10px;bottom:10px;border-radius:4px;background:#fff;color:#34403a;font-size:13px;padding:4px 8px;box-shadow:0 1px 6px #0001}.details{padding:12px 0 0;flex:1;display:flex;flex-direction:column}.product h2{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:-.45px;line-height:1.16;margin:0 0 3px}.pot{color:var(--muted);font-size:14px;line-height:1.35;margin:0 0 9px}.price{font-size:19px;font-weight:650;letter-spacing:-.4px;margin:0 0 8px;color:#234b33;font-variant-numeric:tabular-nums}.care{color:#526258;font-size:14px;line-height:1.5;margin:0 0 13px}.card-actions{margin-top:auto;display:flex;gap:8px;align-items:stretch}.consult{font-size:14px;padding:9px 12px;text-align:left;border:1px solid var(--line);border-radius:5px;background:transparent;font-weight:600;transition:background .16s;flex:1}.consult:hover{background:var(--soft);border-color:#b5c7b0}.add-card{font-size:14px;padding:9px 12px;border:1px solid var(--green);border-radius:5px;background:var(--green);color:#fff;font-weight:600;white-space:nowrap;transition:background .16s}.add-card:hover{background:#1f3f2d}.add-card.added{background:#e8efe5;color:var(--green);border-color:#b9cabb}
-.no-photos{margin:52px 0 0;border-top:1px solid var(--line);padding-top:29px}.no-photos h2{font-family:var(--serif);font-weight:400;font-size:33px;letter-spacing:-.7px;margin:0 0 4px}.no-photos>p{margin:0 0 19px;font-size:14px;color:var(--muted)}.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.compact{border:1px solid var(--line);border-radius:7px;background:#fff;padding:16px;display:flex;flex-direction:column}.compact h3{font-family:var(--serif);font-size:23px;line-height:1.15;font-weight:400;margin:0 0 5px}.compact .card-actions{margin-top:auto}.compact .consult{background:var(--soft)}.empty{padding:60px 0;text-align:center;color:var(--muted)}[hidden]{display:none!important}
-footer{margin-top:55px;border-top:1px solid var(--line);background:#fff;padding:32px 0 38px}.footer-content{display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.footer-content p{margin:6px 0;color:var(--muted);font-size:14px}.footer-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.footer-links a{font-weight:600;font-size:14px;border-bottom:1px solid var(--line)}.footnote{margin:0;color:var(--muted);font-size:13px}
-dialog{border:0;border-radius:10px;padding:0;width:min(930px,calc(100% - 34px));max-height:calc(100dvh - 36px);color:var(--ink);background:#fff;overflow:auto;box-shadow:0 20px 80px #14291e38}dialog::backdrop{background:#132418b5;backdrop-filter:blur(3px)}.modal-inner{display:grid;grid-template-columns:1.15fr .85fr;align-items:start;position:relative}.close{position:sticky;top:10px;grid-column:1/-1;justify-self:end;margin:10px 10px -44px 0;background:#fff;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;font-size:25px;line-height:1;z-index:3;box-shadow:0 2px 8px #0001}.gallery{padding:16px;background:#f0f1ed;min-width:0}.view{position:relative;height:min(65dvh,680px);width:100%;display:grid;place-items:center;overflow:hidden}.view img{width:100%;height:100%;min-width:0;min-height:0;max-height:100%;object-fit:contain;display:block}.nav-photo{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:100%;background:#fff;border:1px solid var(--line);line-height:1;font-size:24px;font-weight:400}.prev{left:3px}.next{right:3px}.gallery-caption{text-align:center;font-size:13px;color:var(--muted);margin:7px 0}.thumbs{display:flex;overflow-x:auto;gap:7px;scrollbar-width:thin;padding:2px 2px 5px}.thumb{flex:0 0 48px;height:64px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;background:transparent}.thumb[aria-current="true"]{border-color:var(--green)}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.modal-info{padding:42px 30px 30px;min-width:0}.modal-info h2{font-family:var(--serif);font-size:38px;font-weight:400;line-height:1.12;margin:0 0 8px;letter-spacing:-.8px}.modal-info .pot{font-size:16px}.modal-info .price{font-size:26px;margin:16px 0}.modal-info h3{font-size:15px;font-weight:650;border-top:1px solid var(--line);padding-top:16px;margin:18px 0 6px}.modal-info .care{font-size:16px;line-height:1.6}.note{color:var(--muted);font-size:14px;line-height:1.5}.contact-action{width:100%;border:1px solid var(--green);background:var(--green);color:white;padding:12px;border-radius:6px;font-weight:600;display:block;text-align:center;font-size:15px;margin-top:10px}.contact-action.secondary{color:var(--green);background:white}.message{font-size:14px;color:var(--muted);margin:12px 0 0}.no-gallery .modal-inner{display:block}.no-gallery{max-width:490px}.no-gallery .modal-info{padding:44px 30px 30px}.no-gallery .close{float:right;margin-bottom:0}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20382a;color:white;box-shadow:0 4px 20px #0002;padding:11px 19px;border-radius:7px;font-size:14px;z-index:1000;width:max-content;max-width:calc(100% - 32px);text-align:center}
-
-/* Cart drawer */
-.cart-overlay{position:fixed;inset:0;background:#13241866;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}.cart-overlay.open{opacity:1;pointer-events:auto}
-.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,calc(100vw - 20px));background:#fff;border-left:1px solid var(--line);box-shadow:-10px 0 40px #14291e1a;transform:translateX(100%);transition:transform .24s ease;z-index:70;display:flex;flex-direction:column}
-.cart-drawer.open{transform:translateX(0)}
-.cart-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}.cart-head h2{margin:0;font-family:var(--serif);font-size:32px;font-weight:400;letter-spacing:-.7px;color:var(--ink)}.cart-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:24px;line-height:1;color:var(--muted)}.cart-close:hover{background:var(--soft)}
-.cart-body{flex:1;overflow:auto;padding:6px 22px}.cart-empty{padding:54px 8px;text-align:center;color:var(--muted);line-height:1.7}.cart-empty p{margin:0 0 14px}
-.cart-item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid #e8ece6;align-items:start}.cart-item img{width:72px;height:88px;object-fit:cover;border-radius:6px;background:#eceee9;display:block}.cart-item-name{font-family:var(--serif);font-size:20px;line-height:1.2;margin:0 0 2px;color:#22382b}.cart-item-pot{font-size:13px;color:var(--muted);margin:0 0 4px;line-height:1.35}.cart-item-price{font-size:13px;color:var(--muted);margin:0 0 10px}
-.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff}.qty-btn{width:30px;height:30px;border:0;background:transparent;color:var(--muted);font-size:16px;line-height:1}.qty-btn:hover{background:var(--soft);color:var(--green)}.qty-num{min-width:28px;text-align:center;font-size:13px;font-weight:700}
-.cart-item-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}.cart-line-total{font-size:15px;font-weight:650;color:#234b33;white-space:nowrap}.cart-remove{border:0;background:transparent;color:#7a847c;font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:0}.cart-remove:hover{color:#a44}
-.cart-foot{padding:18px 22px 22px;border-top:1px solid var(--line);background:#fbfcfa}.cart-total-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:6px}.cart-total-label{font-size:14px;color:var(--muted);font-weight:600}.cart-total-value{font-family:var(--serif);font-size:34px;line-height:1;color:#22382b}.cart-note{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 14px}.cart-wa{width:100%;border:1px solid var(--green);background:var(--green);color:#fff;padding:13px 14px;border-radius:6px;font-weight:700;font-size:15px;display:block;text-align:center}.cart-wa:hover{background:#1f3f2d}.cart-wa[aria-disabled="true"]{opacity:.5;pointer-events:none}.cart-continue{width:100%;margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 14px;border-radius:6px;font-weight:600;font-size:14px}.cart-continue:hover{background:var(--soft)}
-
-@media(max-width:1030px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px}.list{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{width:calc(100% - 48px)}}
-@media(max-width:680px){.wrap{width:calc(100% - 28px)}.top{min-height:64px;gap:8px;flex-wrap:wrap;padding:10px 0}.wordmark{font-size:25px}.nav{gap:10px;margin-left:auto}.nav-link.hide-sm{display:none}.nav-btn{padding:8px 10px;font-size:13px}.cart-btn{padding:8px 10px;font-size:13px}.intro{padding:28px 0 20px;display:block}.intro h1{font-size:38px;letter-spacing:-1px}.intro p{font-size:14px}.intro .location{display:none}.tools{gap:8px;padding:13px 0 16px;align-items:stretch}.find input,.sort select{height:44px}.find input{padding-left:10px}.sort label{display:none}.sort select{max-width:136px;font-size:13px;padding-left:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.photo{border-radius:5px}.photo .count{font-size:12px;bottom:6px;right:6px;padding:3px 6px}.details{padding-top:9px}.product h2{font-size:21px}.pot{font-size:13px}.price{font-size:18px}.care{font-size:14px;margin-bottom:10px;line-height:1.45}.card-actions{flex-direction:column}.consult,.add-card{font-size:14px;padding:9px;width:100%;text-align:center}.no-photos{margin-top:35px;padding-top:23px}.no-photos h2{font-size:29px}.list{grid-template-columns:1fr;gap:9px}.compact{padding:15px}.compact h3{font-size:22px}footer{margin-top:32px;padding:24px 0}.modal-inner{display:block}.gallery{padding:8px}.view{height:min(52dvh,540px)}.modal-info{padding:22px 20px}.modal-info h2{font-size:31px}.close{position:absolute;right:8px;top:8px;margin:0;float:none!important}.no-gallery .modal-info{padding:38px 20px 28px}.cart-item{grid-template-columns:64px 1fr auto;gap:10px}.cart-item img{width:64px;height:78px}}
-@media(max-width:350px){.grid{grid-template-columns:1fr}.intro h1{font-size:34px}.nav .nav-link{display:none}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{
+ color-scheme:light;
+ --ink:#20382a;--muted:#58685c;--green:#284d38;--green-deep:#193b28;--line:#dce5d8;
+ --paper:#f9faf7;--white:#fff;--soft:#edf4e8;--sage:#b6d39e;--lime:#d8eab9;
+ --serif:Georgia,'Times New Roman',serif;
+ --sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+button,input,select{font:inherit;color:inherit}
+button,a,input,select{touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #56845c;outline-offset:3px}
+[hidden]{display:none!important}
+.sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1320px,calc(100% - 80px));margin-inline:auto}
+.site-header{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+.header-inner{min-height:80px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:10px;justify-self:start;white-space:nowrap;font:500 31px/1 var(--serif);letter-spacing:-1.8px}
+.brand em{font-weight:400}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid #c7d9bf;background:var(--soft);color:var(--green);border-radius:50% 50% 45% 50%}
+.brand-mark .icon{width:27px;height:27px;stroke-width:1.8}
+.main-nav,.header-actions{display:flex;align-items:center;gap:12px}
+.main-nav{gap:30px;font-size:15px;font-weight:550;color:var(--muted)}
+.main-nav a,.footer-link{transition:color .2s}
+.main-nav a:hover,.footer-link:hover{color:var(--green-deep);text-decoration:underline;text-underline-offset:5px}
+.header-actions{justify-self:end;gap:9px}
+.round-action{position:relative;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);background:var(--white);border-radius:50%;color:var(--green);transition:background .2s,transform .2s}
+.round-action:hover{background:var(--soft);transform:translateY(-2px)}
+.bag-trigger span{position:absolute;top:-4px;right:-4px;background:var(--green);color:#fff;border:2px solid #fff;border-radius:50%;min-width:19px;height:19px;font-size:11px;line-height:15px;text-align:center}
+.hero{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;
+ min-height:470px;margin-top:28px;overflow:hidden;border:1px solid #d7e4d0;border-radius:26px;
+ background:linear-gradient(110deg,#fff 0%,#fbfdf9 40%,#eef6e7 76%,#e2efd9 100%);
+ box-shadow:0 12px 36px rgba(34,64,38,.055)
+}
+.hero::before{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 95% 100%,rgba(170,204,136,.32),transparent 45%),radial-gradient(ellipse at 55% -45%,rgba(215,235,190,.5),transparent 48%)
+}
+.hero-copy{align-self:center;padding:45px 0 48px clamp(30px,5.3vw,86px);position:relative;z-index:2;pointer-events:none}
+.hero-copy>*{pointer-events:auto}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 17px;color:var(--green);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow-line{width:27px;height:2px;background:#79a269;border-radius:4px;flex:none}
+.hero h1{font:400 clamp(52px,6.4vw,100px)/.98 var(--serif);letter-spacing:-.065em;margin:0 0 21px;color:var(--ink)}
+.hero h1 em{color:#547a40;font-weight:400;letter-spacing:-.07em}
+.hero-description{max-width:440px;font-size:clamp(16px,1.35vw,20px);line-height:1.55;color:var(--muted);margin:0 0 26px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:15px}
+.primary{display:block;width:100%;border:1px solid var(--green);background:var(--green);color:white;padding:12px 17px;border-radius:9px;font-weight:650;text-align:center;transition:background .2s,box-shadow .2s,transform .2s}
+.primary:hover{background:var(--green-deep);box-shadow:0 6px 15px rgba(40,77,56,.18)}
+.hero-cta{width:auto;display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:13px 22px;font-size:16px}
+.hero-cta .icon{width:21px;height:21px}
+.hero-cta:hover{transform:translateY(-2px)}
+.hero-location{font-size:14px;color:var(--muted);white-space:nowrap}
+.hero-art{position:relative;min-width:0;min-height:470px;overflow:hidden;--mx:0px;--my:0px}
+.halo{
+ position:absolute;left:15%;top:10%;width:69%;height:80%;border-radius:45% 55% 58% 42% / 51% 42% 58% 49%;
+ background:radial-gradient(ellipse at 35% 28%,#e8f4cf 0%,#cce4ac 53%,#b7d69f 100%);
+ box-shadow:inset 0 0 0 1px rgba(116,151,88,.18);animation:halo-breathe 12s ease-in-out infinite;
+}
+.contours{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:.9;animation:contour-drift 20s ease-in-out infinite}
+.hero-frame{
+ position:absolute;z-index:2;left:50%;top:50%;width:min(48%,320px);height:82%;padding:7px;
+ transform:translate(-50%,-50%) rotate(-3deg);border:1px solid #c6d6be;border-radius:48% 48% 14% 14% / 34% 34% 10% 10%;
+ background:#fdfefb;box-shadow:0 18px 32px rgba(42,76,40,.19),0 3px 7px rgba(42,76,40,.09);
+ transition:transform .4s ease,box-shadow .4s ease;overflow:hidden
+}
+.hero-frame:hover{transform:translate(-50%,-50%) rotate(0deg) scale(1.025);box-shadow:0 22px 38px rgba(42,76,40,.24)}
+.hero-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 45%;border-radius:inherit}
+.art-label{
+ position:absolute;z-index:3;left:3%;bottom:13%;display:flex;align-items:center;gap:10px;
+ padding:9px 14px 9px 9px;border-radius:14px;border:1px solid #d7e3d1;background:rgba(255,255,255,.94);
+ box-shadow:0 8px 22px rgba(45,70,42,.13);color:var(--ink);animation:label-float 6s ease-in-out infinite;pointer-events:none
+}
+.label-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:var(--soft);color:#527744}
+.label-icon .icon{width:20px;height:20px}
+.art-label strong,.art-label small{display:block;line-height:1.3}
+.art-label strong{font-size:14px}.art-label small{font-size:12px;color:var(--muted)}
+.art-index{position:absolute;right:6%;top:7%;font-size:11px;letter-spacing:.15em;font-weight:700;color:#58724e}
+.art-spark{position:absolute;z-index:1;width:13px;height:13px;background:#79a269;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:sparkle 4s ease-in-out infinite}
+.spark-one{top:21%;left:14%}.spark-two{right:13%;bottom:19%;width:9px;height:9px;animation-delay:-2s}
+@keyframes halo-breathe{0%,100%{transform:scale(1) rotate(-3deg);border-radius:45% 55% 58% 42% / 51% 42% 58% 49%}50%{transform:scale(1.035) rotate(3deg);border-radius:52% 48% 50% 50% / 43% 51% 49% 57%}}
+@keyframes contour-drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(5px,-5px) scale(1.025)}}
+@keyframes label-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes sparkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.catalog{padding:52px 0 28px;scroll-margin-top:12px}
+.catalog-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}
+.catalog-heading .eyebrow{margin-bottom:7px}
+.catalog h2,.no-photos h3,.detail-info h2,.bag-panel h2{font-family:var(--serif);font-weight:400;letter-spacing:-.04em;line-height:1.12;margin:0}
+.catalog h2{font-size:clamp(34px,3.6vw,54px)}
+.catalog-sub{margin:0 0 4px;font-size:15px;color:var(--muted)}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.find{display:flex;align-items:center;gap:8px;flex:1;max-width:440px;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:0 13px;color:var(--muted)}
+.find:focus-within{border-color:#79a269;box-shadow:0 0 0 3px #dcebcf}
+.find .icon{width:19px;height:19px}
+.find input{height:45px;width:100%;min-width:0;border:0;background:transparent;font-size:16px;outline:none!important}
+.find input::placeholder{color:#6a786d}
+.sort{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:15px}
+.sort select{height:45px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:0 30px 0 12px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#58685c 50%),linear-gradient(135deg,#58685c 50%,transparent 50%);background-position:calc(100% - 15px) 19px,calc(100% - 10px) 19px;background-size:5px 5px;background-repeat:no-repeat}
+.result-line{margin:14px 0 18px;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.product,.compact{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(33,57,36,.035);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.product:hover,.compact:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(33,57,36,.10);border-color:#b8cdb2}
+.photo-button{display:block;position:relative;overflow:hidden;aspect-ratio:3/4;width:100%;padding:0;border:0;background:var(--soft)}
+.photo-button img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s cubic-bezier(.2,.65,.3,1)}
+.photo-button:hover img,.product:hover .photo-button img{transform:scale(1.045)}
+.product-info{padding:15px 16px 16px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.product-name{font:400 clamp(20px,1.75vw,27px)/1.17 var(--serif);letter-spacing:-.035em;margin:0 0 4px}
+.name-button{background:none;border:0;padding:0;text-align:left;font:inherit;letter-spacing:inherit;color:var(--ink)}
+.name-button:hover{text-decoration:underline;text-underline-offset:3px}
+.pot,.care,.note{font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 7px}
+.price{font-size:19px;font-weight:680;letter-spacing:-.025em;color:var(--green);margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.care{margin:0 0 13px}
+.consult{border:1px solid #d0dfc9;color:var(--green);background:var(--soft);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:650;margin-top:auto;transition:background .2s}
+.consult:hover{background:#dcecd4}
+.no-photos{border-top:1px solid var(--line);margin-top:36px;padding-top:24px}
+.no-photos h3{font-size:30px}.no-photos>p{color:var(--muted);font-size:15px;margin:6px 0 16px}
+.compact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+footer{margin-top:32px;background:var(--white);border-top:1px solid var(--line);padding:27px 0 24px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.footer-inner p,.footnote{font-size:14px;color:var(--muted);margin:8px 0 0}
+.footer-link{color:var(--green);font-weight:650}
+.footer-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.footnote{font-size:13px;margin-top:13px}
+dialog{border:1px solid var(--line);border-radius:19px;padding:0;width:min(930px,calc(100% - 28px));max-height:calc(100dvh - 28px);color:var(--ink);background:var(--white);overflow:auto;box-shadow:0 20px 70px rgba(25,50,31,.23)}
+dialog::backdrop{background:rgba(21,38,26,.52);backdrop-filter:blur(3px)}
+.dialog-shell,.bag-panel{position:relative}
+.close{position:absolute;z-index:3;right:12px;top:12px;width:37px;height:37px;border-radius:50%;border:1px solid var(--line);background:var(--white);font-size:25px;line-height:1;color:var(--ink)}
+.product-detail{display:grid;grid-template-columns:1.08fr .92fr;gap:25px;padding:22px;align-items:start}
+.gallery{min-width:0;display:flex;gap:8px;flex-direction:row-reverse}
+.main-photo{position:relative;min-width:0;flex:1;aspect-ratio:3/4;background:var(--soft);border-radius:12px;overflow:hidden}
+.main-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;flex-direction:column;gap:6px;max-height:480px;overflow:auto;scrollbar-width:thin}
+.thumb{width:47px;height:62px;flex:none;padding:0;border:2px solid transparent;border-radius:6px;background:var(--soft);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb[aria-current=true]{border-color:#719a60}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:white;font-size:24px;line-height:1}
+.prev{left:5px}.next{right:5px}
+.detail-info{padding:23px 8px 8px 0;min-width:0}
+.crumb{color:var(--muted);font-size:14px;margin:0 0 9px}
+.detail-info h2,.bag-panel h2{font-size:clamp(29px,3.7vw,45px);margin:0 0 9px}
+.detail-info .price{font-size:24px;margin:13px 0}
+.detail-info .care{font-size:16px}
+.quantity{display:flex;align-items:center;gap:12px;margin:13px 0}
+.quantity button,.item-remove{border:1px solid var(--line);background:var(--soft);padding:5px 10px;border-radius:7px}
+.text-link{display:inline-block;color:var(--green);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-top:12px}
+.status{font-size:14px;color:var(--green);margin:8px 0 0}
+#product-dialog.no-photo,#bag-dialog{width:min(520px,calc(100% - 28px))}
+.no-photo .product-detail{display:block}.no-photo .detail-info{padding:15px 4px 3px}
+.bag-panel{padding:28px}
+.bag-item{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:11px 0}
+.bag-item p{margin:2px 0;font-size:14px;color:var(--muted)}
+.bag-total{font-weight:650;margin:15px 0}
+.toast{position:fixed;z-index:5;bottom:18px;left:50%;transform:translateX(-50%);background:var(--green-deep);color:#fff;border-radius:10px;padding:11px 19px;font-size:14px}
+.reveal-ready{opacity:0;transform:translateY(15px)}
+.reveal-ready.is-visible{opacity:1;transform:translateY(0);transition:opacity .45s ease,transform .45s ease}
+.wa-primary{display:block;width:100%;margin-top:10px;border:1px solid var(--green);background:var(--green);color:#fff;padding:12px 17px;border-radius:9px;font-weight:700;text-align:center}
+.wa-primary:hover{background:var(--green-deep)}
+.wa-primary[aria-disabled="true"]{opacity:.5;pointer-events:none}
+@media(max-width:1050px){
+ .wrap{width:calc(100% - 48px)}.hero{min-height:410px}.hero-art{min-height:410px}
+ .hero-copy{padding-left:35px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .art-label{left:1%;bottom:10%}
+}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 28px)}.header-inner{min-height:64px;grid-template-columns:1fr auto;gap:8px}
+ .brand{font-size:26px;gap:7px}.brand-mark{width:34px;height:34px}.brand-mark .icon{width:23px;height:23px}
+ .main-nav{grid-row:2;grid-column:1/-1;justify-content:center;gap:26px;padding:0 0 9px;font-size:14px}
+ .round-action{width:42px;height:42px}.header-actions{gap:6px}
+ .hero{display:flex;flex-direction:column;min-height:0;margin-top:14px;border-radius:20px}
+ .hero-copy{padding:26px 23px 0;align-self:stretch}
+ .hero h1{font-size:clamp(47px,12vw,70px);margin-bottom:12px}
+ .eyebrow{font-size:12px;margin-bottom:12px}.hero-description{font-size:16px;margin-bottom:17px}
+ .hero-cta{padding:11px 16px;font-size:15px}.hero-actions{gap:10px}.hero-location{font-size:13px}
+ .hero-art{min-height:280px;height:280px;margin-top:5px}
+ .hero-frame{width:min(50%,230px);height:88%;padding:5px}
+ .halo{left:20%;top:6%;width:60%;height:88%}
+ .art-label{left:5%;bottom:10%;padding:6px 8px 6px 6px;gap:6px;border-radius:10px}
+ .label-icon{width:27px;height:27px}.label-icon .icon{width:16px;height:16px}
+ .art-label strong{font-size:12px}.art-label small{font-size:10px}.art-index{font-size:9px;top:4%}
+ .catalog{padding-top:30px}.catalog-heading{margin-bottom:13px}.catalog-sub{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .product,.compact{border-radius:12px}.product-info{padding:10px 10px 11px}
+ .product-name{font-size:20px}.pot,.care,.note{font-size:14px}.price{font-size:17px}.consult{padding:7px 9px;font-size:14px;min-height:40px}
+ .tools{gap:8px;display:grid;grid-template-columns:1fr;gap:9px}.find{padding:0 8px;width:100%;max-width:none}.find input{font-size:15px}
+ .sort{justify-content:flex-end}.sort label{display:inline}.sort select{font-size:14px;max-width:none;padding-left:7px}
+ .compact-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .product-detail{display:block;padding:12px}.detail-info{padding:14px 5px 4px}.gallery{gap:6px}
+ .main-photo{max-height:47dvh}.thumb{width:37px;height:49px}.detail-info h2{font-size:30px}
+ .art-index{display:none}.close{width:42px;height:42px}
+}
+@media(max-width:370px){
+ .hero-copy{padding-inline:16px}.hero-art{height:245px;min-height:245px}
+ .grid,.compact-grid{grid-template-columns:1fr}.art-label small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal-ready{opacity:1;transform:none}
+}
+.hero-frame{translate:calc(var(--mx) * .45) calc(var(--my) * .45);transition:transform .4s ease,translate .35s ease,box-shadow .4s ease}
+.contours{translate:var(--mx) var(--my);transition:translate .5s ease}
+@media(prefers-reduced-motion:reduce){.hero-frame,.contours{translate:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap top">
-  <a class="wordmark" href={base} aria-label="Planta Zen, inicio">planta <em>zen.</em></a>
-  <nav class="nav" aria-label="Contacto y carrito">
-    <a class="nav-link hide-sm" href={igUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
-    <a class="nav-link hide-sm" href={waHello} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    <button type="button" class="nav-btn" id="share">Compartir</button>
-    <button type="button" class="cart-btn" id="cart-open" aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded="false">
-      <span>Carrito</span>
-      <span class="cart-count" id="cart-count">0</span>
-    </button>
-  </nav>
-</div></header>
-<main class="wrap">
-<section class="intro">
-  <div>
-    <h1>Encontrá tu planta.</h1>
-    <p>Plantas de interior con maceta incluida · precios en pesos argentinos</p>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-leaf" viewBox="0 0 40 40"><path d="M20 35V19C19 8 27 4 36 4c0 10-5 17-16 18M20 28C8 28 4 21 4 12c10 0 16 5 16 16M20 22 31 10M20 29 9 17"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8 11 8-5m-8 7 8 5"/></symbol>
+</svg>
+<header class="site-header" id="inicio">
+ <div class="wrap header-inner">
+  <a class="brand" href="#inicio" aria-label="Planta Zen, inicio"><span class="brand-mark"><svg class="icon"><use href="#i-leaf"/></svg></span><span>planta <em>zen.</em></span></a>
+  <nav class="main-nav" aria-label="Navegación principal"><a href="#productos">Catálogo</a><a href={waHello} target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="#contacto">Contacto</a></nav>
+  <div class="header-actions">
+   <button class="round-action" id="share" type="button" aria-label="Compartir catálogo" title="Compartir catálogo"><svg class="icon"><use href="#i-share"/></svg></button>
+   <button class="round-action bag-trigger" id="bag-open" type="button" aria-label="Abrir carrito" title="Tu carrito"><svg class="icon"><use href="#i-bag"/></svg><span id="bag-count" hidden>0</span></button>
   </div>
-  <div class="location">{siteConfig.location}<br>{siteConfig.delivery}</div>
-</section>
-<div class="tools">
-  <div class="find"><input type="search" id="find" aria-label="Buscar una planta o maceta" placeholder="Buscar planta o maceta…" autocomplete="off"></div>
-  <div class="sort"><label for="sort">Ordenar</label>
-    <select id="sort" aria-label="Ordenar catálogo">
-      <option value="featured">Destacadas</option>
-      <option value="asc">Menor precio</option>
-      <option value="desc">Mayor precio</option>
-      <option value="name">Nombre A–Z</option>
-    </select>
+ </div>
+</header>
+<main>
+ <section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-copy">
+   <p class="eyebrow"><span class="eyebrow-line"></span>Colección de interior</p>
+   <h1 id="hero-title">Encontrá tu<br><em>planta.</em></h1>
+   <p class="hero-description">Plantas y macetas para darle vida a tus espacios. Descubrí cada presentación y sus cuidados básicos.</p>
+   <div class="hero-actions"><a class="primary hero-cta" href="#productos"><svg class="icon"><use href="#i-leaf"/></svg>Explorar catálogo</a><span class="hero-location">{siteConfig.location}</span></div>
   </div>
-</div>
-<p class="result-line" id="result" aria-live="polite"></p>
-<div class="grid" id="grid"></div>
-<section class="no-photos" id="other" hidden>
-  <h2>También disponibles</h2>
-  <p>Consultanos para ver fotos de estas presentaciones.</p>
-  <div class="list" id="list"></div>
-</section>
-<p class="empty" id="empty" hidden>No encontramos plantas que coincidan con tu búsqueda.</p>
+  <div class="hero-art">
+   <div class="halo" aria-hidden="true"></div>
+   <img class="contours" src={`${base}art/contours.svg`} alt="" aria-hidden="true">
+   <span class="art-spark spark-one" aria-hidden="true"></span><span class="art-spark spark-two" aria-hidden="true"></span>
+   <button class="hero-frame" id="hero-open" type="button" aria-label="Ver Cordatum, planta destacada">
+    <img src={`${base}photos/36.webp`} alt="Cordatum en maceta beige" fetchpriority="high">
+   </button>
+   <div class="art-label" aria-hidden="true"><span class="label-icon"><svg class="icon"><use href="#i-sun"/></svg></span><span><strong>Luz indirecta</strong><small>Cuidado del Cordatum</small></span></div>
+   <span class="art-index" aria-hidden="true">PLANTA ZEN · INTERIOR</span>
+  </div>
+ </section>
+ <section class="catalog wrap" id="productos" aria-labelledby="catalog-title">
+  <div class="catalog-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span>La colección</p><h2 id="catalog-title">Catálogo de plantas</h2></div><p class="catalog-sub">Precios en pesos argentinos</p></div>
+  <div class="tools">
+   <div class="find"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="find" aria-label="Buscar una planta o maceta" placeholder="Buscar planta o maceta…" autocomplete="off"></div>
+   <div class="sort"><label for="sort">Ordenar</label><select id="sort" aria-label="Ordenar catálogo"><option value="featured">Destacadas</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="name">Nombre A–Z</option></select></div>
+  </div>
+  <p class="result-line" id="result" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <section class="no-photos" id="other" hidden><h3>Más presentaciones</h3><p>Consultanos para ver las fotos de estas plantas.</p><div class="compact-grid" id="list"></div></section>
+  <p class="empty" id="empty" hidden>No encontramos plantas para esa búsqueda.</p>
+ </section>
 </main>
-
-<footer>
-  <div class="wrap footer-content">
-    <div>
-      <a class="wordmark" href={base}>planta <em>zen.</em></a>
-      <p>{siteConfig.location} · {siteConfig.delivery}</p>
-      <p>Precios y disponibilidad sujetos a confirmación. Confirmá stock al consultar.</p>
-    </div>
-    <div class="footer-links" aria-label="Contacto">
-      <a href={waHello} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      <a href={igUrl} target="_blank" rel="noopener noreferrer">{igHandle}</a>
-    </div>
-  </div>
-</footer>
-
-<dialog id="dialog" aria-labelledby="modal-name">
-  <div class="modal-inner">
-    <button type="button" class="close" id="close" aria-label="Cerrar">×</button>
-    <div class="gallery" id="gallery">
-      <div class="view">
-        <img id="full" alt="">
-        <button type="button" class="nav-photo prev" id="prev" aria-label="Foto anterior">‹</button>
-        <button type="button" class="nav-photo next" id="next" aria-label="Foto siguiente">›</button>
+<footer id="contacto"><div class="wrap footer-inner"><div><a class="brand" href="#inicio"><span class="brand-mark"><svg class="icon"><use href="#i-leaf"/></svg></span><span>planta <em>zen.</em></span></a><p>{siteConfig.location} · {siteConfig.delivery}</p></div><div class="footer-links"><a class="footer-link" href={waHello} target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="footer-link" href={igUrl} target="_blank" rel="noopener noreferrer">{igHandle}</a></div></div><p class="wrap footnote">Precios y disponibilidad sujetos a confirmación. Confirmá stock al consultar.</p></footer>
+<dialog id="product-dialog" aria-labelledby="modal-name">
+  <div class="dialog-shell">
+    <button class="close" type="button" data-close aria-label="Cerrar">×</button>
+    <div class="product-detail">
+      <div class="gallery" id="gallery">
+        <div class="main-photo">
+          <img id="full" alt="">
+          <button class="arrow prev" id="prev" type="button" aria-label="Foto anterior">‹</button>
+          <button class="arrow next" id="next" type="button" aria-label="Foto siguiente">›</button>
+        </div>
+        <div class="thumbs" id="thumbs" aria-label="Fotos del producto"></div>
       </div>
-      <div class="gallery-caption" id="gallery-caption" aria-live="polite"></div>
-      <div class="thumbs" id="thumbs"></div>
-    </div>
-    <div class="modal-info">
-      <h2 id="modal-name"></h2>
-      <p class="pot" id="modal-pot"></p>
-      <p class="price" id="modal-price"></p>
-      <p class="note" id="modal-note" hidden></p>
-      <h3>Cuidados básicos</h3>
-      <p class="care" id="modal-care"></p>
-      <button type="button" class="contact-action" id="add-modal">Agregar al carrito</button>
-      <button type="button" class="contact-action secondary" id="copy">Copiar consulta</button>
-      <a class="contact-action secondary" id="wa-product" href={waHello} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
-      <p class="message" id="message">Agregá al carrito o enviá tu consulta por WhatsApp.</p>
+      <div class="detail-info">
+        <p class="crumb">Productos / Detalle</p>
+        <h2 id="modal-name"></h2>
+        <p class="pot" id="modal-pot"></p>
+        <p class="price" id="modal-price"></p>
+        <p class="care" id="modal-care"></p>
+        <p class="note" id="modal-note" hidden></p>
+        <div class="quantity"><button id="minus" type="button" aria-label="Quitar una unidad">−</button><span id="qty">1</span><button id="plus" type="button" aria-label="Agregar una unidad">+</button></div>
+        <button class="primary" id="add" type="button">Agregar al carrito</button>
+        <a class="text-link" id="wa-product" href={waHello} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        <p class="status" id="add-status" role="status"></p>
+      </div>
     </div>
   </div>
 </dialog>
-
-<div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
-<aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras" aria-hidden="true">
-  <div class="cart-head">
-    <h2>Tu pedido</h2>
-    <button type="button" class="cart-close" id="cart-close" aria-label="Cerrar carrito">×</button>
+<dialog id="bag-dialog" aria-labelledby="bag-title">
+  <div class="bag-panel">
+    <button class="close" type="button" data-close aria-label="Cerrar carrito">×</button>
+    <h2 id="bag-title">Tu carrito</h2>
+    <div id="bag-items"></div>
+    <p class="bag-total" id="bag-total"></p>
+    <a class="wa-primary" id="wa-checkout" href={waHello} target="_blank" rel="noopener noreferrer" aria-disabled="true">Enviar pedido por WhatsApp</a>
+    <button class="primary" id="copy-order" type="button" style="margin-top:10px;background:#fff;color:var(--green)">Copiar consulta</button>
+    <p class="note" id="order-status" role="status">El pago y la entrega se coordinan por WhatsApp. Sin pagos online.</p>
   </div>
-  <div class="cart-body" id="cart-items"></div>
-  <div class="cart-foot">
-    <div class="cart-total-row">
-      <span class="cart-total-label">Total</span>
-      <span class="cart-total-value" id="cart-total">$0</span>
-    </div>
-    <p class="cart-note">El pago y la entrega se coordinan por WhatsApp. Sin pagos online.</p>
-    <a class="cart-wa" id="cart-wa" href={waHello} target="_blank" rel="noopener noreferrer" aria-disabled="true">Enviar pedido por WhatsApp</a>
-    <button type="button" class="cart-continue" id="cart-continue">Seguir mirando</button>
-  </div>
-</aside>
-
-<div class="toast" role="status" id="toast" hidden></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
 <script define:vars={{ productsJson, base, waNumber, igUrl }}>
 'use strict';
 const plants = JSON.parse(productsJson);
 const $ = (id) => document.getElementById(id);
 const BASE = base || '/';
-const photo = (n, ext) => BASE + 'photos/' + n + '.' + ext;
+const money = (cents) => '$\u00a0' + new Intl.NumberFormat('es-AR',{minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2}).format(cents/100);
+const moneyMsg = (cents) => '$' + new Intl.NumberFormat('es-AR',{minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2}).format(cents/100);
+const normalize = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const featured = ['p20','p21','p9','p11','p24','p17','p10','p12','p18','p15','p16','p19','p25','p13','p14','p22','p23','p26'];
+const productDialog = $('product-dialog');
+const bagDialog = $('bag-dialog');
+const byId = (id) => plants.find(p => p.id === id);
+let current = null, photoIndex = 0, quantity = 1, bag = {};
 
-const formatPrice = (cents) => '$\u00a0' + new Intl.NumberFormat('es-AR', { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(cents / 100);
-const formatPriceMsg = (cents) => '$' + new Intl.NumberFormat('es-AR', { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(cents / 100);
-const normalize = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const featured = [20,21,9,11,24,17,10,12,18,15,16,19,25,13,14,22,23,26].map(n => 'p' + n);
-const dialog = $('dialog');
-let current = null, index = 0, lastFocus = null, toastTimer;
-let cart = {};
-
-function loadCart() {
-  try {
-    const raw = localStorage.getItem('plantazen_cart');
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === 'object') {
-      for (const [id, qty] of Object.entries(parsed)) {
-        if (findProduct(id) && Number.isFinite(qty) && qty > 0) cart[id] = Math.min(99, Math.floor(qty));
-      }
-    }
-  } catch (_) { cart = {}; }
-}
-function saveCart() { try { localStorage.setItem('plantazen_cart', JSON.stringify(cart)); } catch (_) {} }
-function findProduct(id) { return plants.find(p => p.id === id); }
-function cartCount() { return Object.values(cart).reduce((a,b) => a + b, 0); }
-function cartTotal() { return Object.entries(cart).reduce((s, [id, qty]) => { const p = findProduct(id); return s + (p ? p.priceCents * qty : 0); }, 0); }
-
-function buildWAMessage() {
-  const items = Object.entries(cart).map(([id, qty]) => ({ p: findProduct(id), qty })).filter(x => x.p);
-  if (items.length === 0) return 'Hola Planta Zen! Quería hacer una consulta 🌿';
-  const lines = ['Hola Planta Zen! Quiero pedir:'];
-  for (const { p, qty } of items) {
-    lines.push('- ' + p.name + ' (' + p.pot + ') x' + qty + ' (' + formatPriceMsg(p.priceCents) + ')');
+try {
+  const saved = JSON.parse(localStorage.getItem('planta-zen-selection') || '{}');
+  for (const p of plants) {
+    const n = saved[p.id];
+    if (Number.isInteger(n) && n > 0) bag[p.id] = Math.min(n, p.available);
   }
-  lines.push('Total: ' + formatPriceMsg(cartTotal()));
+} catch {}
+
+function el(tag, cls, txt){ const n=document.createElement(tag); if(cls) n.className=cls; if(txt!==undefined) n.textContent=txt; return n; }
+function saveBag(){
+  try { localStorage.setItem('planta-zen-selection', JSON.stringify(bag)); } catch {}
+  const n = Object.values(bag).reduce((a,b)=>a+b,0);
+  $('bag-count').textContent = String(n);
+  $('bag-count').hidden = !n;
+  $('bag-open').setAttribute('aria-label', 'Abrir carrito' + (n ? ', ' + n + ' unidades' : ''));
+}
+
+function waCheckoutUrl(){
+  const entries = plants.filter(p => bag[p.id] > 0);
+  if (!entries.length) return 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent('Hola Planta Zen! Quería hacer una consulta 🌿');
+  const lines = ['Hola Planta Zen! Quiero pedir:'];
+  let total = 0;
+  for (const p of entries) {
+    const qty = bag[p.id];
+    total += p.priceCents * qty;
+    lines.push('- ' + p.name + ' (' + p.pot + ') x' + qty + ' (' + moneyMsg(p.priceCents) + ')');
+  }
+  lines.push('Total: ' + moneyMsg(total));
   lines.push('');
   lines.push('Nombre: ');
   lines.push('Entrega/retiro: ');
-  return lines.join('\n');
+  return 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(lines.join('\n'));
 }
-function waUrl() { return 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(buildWAMessage()); }
-function waUrlForProduct(p) {
-  const msg = 'Hola Planta Zen! Quiero pedir:\n- ' + p.name + ' (' + p.pot + ') x1 (' + formatPriceMsg(p.priceCents) + ')\nTotal: ' + formatPriceMsg(p.priceCents) + '\n\nNombre: \nEntrega/retiro: ';
+function waProductUrl(p){
+  const msg = 'Hola Planta Zen! Quiero pedir:\n- ' + p.name + ' (' + p.pot + ') x1 (' + moneyMsg(p.priceCents) + ')\nTotal: ' + moneyMsg(p.priceCents) + '\n\nNombre: \nEntrega/retiro: ';
   return 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg);
 }
 
-function renderCart() {
-  const container = $('cart-items');
-  const totalEl = $('cart-total');
-  const waBtn = $('cart-wa');
-  const entries = Object.entries(cart).filter(([id, qty]) => findProduct(id) && qty > 0);
-  if (entries.length === 0) {
-    container.innerHTML = '<div class="cart-empty"><p>Tu carrito está vacío.</p><p style="font-size:14px">Sumá las plantas que te gusten y te armamos el mensaje para WhatsApp.</p></div>';
-    totalEl.textContent = formatPrice(0);
-    waBtn.href = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent('Hola Planta Zen! Quería hacer una consulta 🌿');
-    waBtn.setAttribute('aria-disabled', 'true');
-  } else {
-    container.innerHTML = entries.map(([id, qty]) => {
-      const p = findProduct(id);
-      const line = p.priceCents * qty;
-      const thumb = p.photos.length ? '<img src="' + photo(p.photos[0], 'webp') + '" alt="' + escapeHtml(p.name) + '" loading="lazy" width="72" height="88">' : '<div style="width:72px;height:88px;border-radius:6px;background:#eceee9"></div>';
-      return '<div class="cart-item">'
-        + thumb
-        + '<div>'
-        +   '<p class="cart-item-name">' + escapeHtml(p.name) + '</p>'
-        +   '<p class="cart-item-pot">' + escapeHtml(p.pot) + '</p>'
-        +   '<p class="cart-item-price">' + formatPrice(p.priceCents) + '</p>'
-        +   '<div class="qty" aria-label="Cantidad">'
-        +     '<button class="qty-btn" type="button" data-qty-dec="' + id + '" aria-label="Restar uno">−</button>'
-        +     '<span class="qty-num">' + qty + '</span>'
-        +     '<button class="qty-btn" type="button" data-qty-inc="' + id + '" aria-label="Sumar uno">+</button>'
-        +   '</div>'
-        + '</div>'
-        + '<div class="cart-item-right">'
-        +   '<span class="cart-line-total">' + formatPrice(line) + '</span>'
-        +   '<button class="cart-remove" type="button" data-remove="' + id + '">Quitar</button>'
-        + '</div>'
-        + '</div>';
-    }).join('');
-    totalEl.textContent = formatPrice(cartTotal());
-    waBtn.href = waUrl();
-    waBtn.setAttribute('aria-disabled', 'false');
+function card(p, feature=false){
+  const a = el('article', p.photos.length ? 'product' : 'compact');
+  if (p.photos.length) {
+    const b = el('button','photo-button'); b.type='button'; b.setAttribute('aria-label','Ver '+p.name+' · '+p.pot);
+    const img = el('img'); img.src = BASE + 'photos/' + p.photos[0] + '.webp'; img.alt = p.name + ' en ' + p.pot; img.loading = feature ? 'eager' : 'lazy'; img.decoding='async';
+    b.append(img); b.addEventListener('click', ()=>openProduct(p)); a.append(b);
   }
-  renderCartBadge();
-  syncAddButtons();
+  const info = el('div','product-info');
+  const h = el('h3','product-name');
+  const name = el('button','name-button', p.name); name.type='button'; name.addEventListener('click', ()=>openProduct(p)); h.append(name);
+  info.append(h, el('p','pot', p.pot), el('p','price', money(p.priceCents)), el('p','care', p.care));
+  if (p.note) info.append(el('p','note', p.note));
+  const link = el('button','consult','Ver detalle'); link.type='button'; link.addEventListener('click', ()=>openProduct(p));
+  info.append(link); a.append(info); return a;
 }
 
-function renderCartBadge() {
-  const count = cartCount();
-  const el = $('cart-count');
-  el.textContent = String(count);
-  el.classList.toggle('show', count > 0);
-}
-
-function syncAddButtons() {
-  document.querySelectorAll('[data-add-cart]').forEach(btn => {
-    const id = btn.getAttribute('data-add-cart');
-    const qty = cart[id] || 0;
-    btn.textContent = qty > 0 ? 'Agregado (' + qty + ')' : 'Agregar';
-    btn.classList.toggle('added', qty > 0);
-  });
-  const modalAdd = $('add-modal');
-  if (modalAdd && current) {
-    const qty = cart[current.id] || 0;
-    modalAdd.textContent = qty > 0 ? 'Agregado al carrito (' + qty + ')' : 'Agregar al carrito';
-  }
-}
-
-function addToCart(id, openDrawer) {
-  if (!findProduct(id)) return;
-  cart[id] = Math.min(99, (cart[id] || 0) + 1);
-  saveCart();
-  renderCart();
-  if (openDrawer) openCart();
-}
-function setQty(id, qty) {
-  if (!findProduct(id)) return;
-  if (qty <= 0) delete cart[id]; else cart[id] = Math.min(99, qty);
-  saveCart();
-  renderCart();
-}
-function escapeHtml(str) {
-  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-}
-
-function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
-function render() {
-  const search = normalize($('find').value.trim());
+function render(){
+  const q = normalize($('find').value.trim());
   const mode = $('sort').value;
-  let results = plants.filter(p => normalize(p.name + ' ' + p.pot).includes(search));
-  const byName = (a, b) => a.name.localeCompare(b.name, 'es') || a.pot.localeCompare(b.pot, 'es');
-  const sorters = {
-    featured: (a, b) => featured.indexOf(a.id) - featured.indexOf(b.id),
-    asc: (a, b) => a.priceCents - b.priceCents || byName(a, b),
-    desc: (a, b) => b.priceCents - a.priceCents || byName(a, b),
-    name: byName
-  };
-  results.sort(sorters[mode]);
-  $('grid').replaceChildren();
-  $('list').replaceChildren();
-  for (const p of results) {
-    const pictured = p.photos.length > 0;
-    const card = el('article', pictured ? 'product' : 'compact');
-
-    if (pictured) {
-      const button = el('button', 'photo');
-      button.type = 'button';
-      button.setAttribute('aria-label', 'Ver fotos de ' + p.name + ' en ' + p.pot);
-      const image = el('img');
-      image.src = photo(p.photos[0], 'webp');
-      image.alt = p.name + ' en ' + p.pot;
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.width = 680;
-      image.height = 907;
-      button.append(image);
-      if (p.photos.length > 1) button.append(el('span', 'count', p.photos.length + ' fotos'));
-      button.addEventListener('click', () => openProduct(p));
-      card.append(button);
-    }
-
-    const details = pictured ? el('div', 'details') : card;
-    details.append(el(pictured ? 'h2' : 'h3', '', p.name));
-    details.append(el('p', 'pot', p.pot));
-    details.append(el('p', 'price', formatPrice(p.priceCents)));
-    details.append(el('p', 'care', p.care));
-
-    const actions = el('div', 'card-actions');
-    const consult = el('button', 'consult', 'Ver detalle');
-    consult.type = 'button';
-    consult.addEventListener('click', () => openProduct(p));
-    const add = el('button', 'add-card', (cart[p.id] || 0) > 0 ? 'Agregado (' + cart[p.id] + ')' : 'Agregar');
-    add.type = 'button';
-    add.setAttribute('data-add-cart', p.id);
-    if ((cart[p.id] || 0) > 0) add.classList.add('added');
-    add.addEventListener('click', (e) => { e.stopPropagation(); addToCart(p.id, true); });
-    actions.append(consult, add);
-    details.append(actions);
-
-    if (pictured) card.append(details);
-    $(pictured ? 'grid' : 'list').append(card);
-  }
-  $('result').textContent = results.length + ' ' + (results.length === 1 ? 'presentación disponible' : 'presentaciones disponibles');
-  $('empty').hidden = results.length !== 0;
-  $('other').hidden = !results.some(p => !p.photos.length);
+  const list = plants.filter(p => normalize(p.name + ' ' + p.pot).includes(q));
+  const byName = (a,b) => a.name.localeCompare(b.name,'es') || a.pot.localeCompare(b.pot,'es');
+  const order = { featured:(a,b)=>featured.indexOf(a.id)-featured.indexOf(b.id), asc:(a,b)=>a.priceCents-b.priceCents||byName(a,b), desc:(a,b)=>b.priceCents-a.priceCents||byName(a,b), name:byName };
+  list.sort(order[mode]);
+  $('grid').replaceChildren(...list.filter(p=>p.photos.length).map(p=>card(p)));
+  $('list').replaceChildren(...list.filter(p=>!p.photos.length).map(p=>card(p)));
+  $('other').hidden = !list.some(p=>!p.photos.length);
+  $('result').textContent = list.length + ' ' + (list.length===1 ? 'presentación' : 'presentaciones');
+  $('empty').hidden = !!list.length;
+  if (typeof revealCards === 'function') revealCards();
 }
 
-function showPhoto() {
-  if (!current || !current.photos.length) return;
-  const page = current.photos[index];
-  $('full').src = photo(page, 'jpg');
-  $('full').alt = current.name + ' · ' + current.pot + ' · foto ' + (index + 1);
-  $('gallery-caption').textContent = (index + 1) + ' / ' + current.photos.length;
+function showPhoto(){
+  if(!current || !current.photos.length) return;
+  const n = current.photos[photoIndex];
+  $('full').src = BASE + 'photos/' + n + '.jpg';
+  $('full').alt = current.name + ' · foto ' + (photoIndex+1);
   $('prev').hidden = $('next').hidden = current.photos.length < 2;
-  [...$('thumbs').children].forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
+  [...$('thumbs').children].forEach((b,i)=>b.setAttribute('aria-current', String(i===photoIndex)));
 }
-function movePhoto(delta) {
-  if (!current || current.photos.length < 2) return;
-  index = (index + delta + current.photos.length) % current.photos.length;
-  showPhoto();
+function movePhoto(d){ if(!current || current.photos.length < 2) return; photoIndex = (photoIndex + d + current.photos.length) % current.photos.length; showPhoto(); }
+function updateQty(){
+  if(!current) return;
+  const remaining = current.available - (bag[current.id]||0);
+  $('qty').textContent = quantity;
+  document.querySelector('.quantity').hidden = !remaining;
+  $('minus').disabled = quantity <= 1 || !remaining;
+  $('plus').disabled = quantity >= remaining;
+  $('add').disabled = !remaining;
+  $('add').textContent = remaining ? 'Agregar al carrito' : 'En tu carrito';
 }
-
-function openProduct(p) {
-  current = p;
-  index = 0;
-  lastFocus = document.activeElement;
+function openProduct(p){
+  current = p; photoIndex = 0; quantity = 1;
   $('modal-name').textContent = p.name;
   $('modal-pot').textContent = p.pot;
-  $('modal-price').textContent = formatPrice(p.priceCents);
+  $('modal-price').textContent = money(p.priceCents);
   $('modal-care').textContent = p.care;
-  const noteText = p.note || (!p.photos.length ? 'Consultanos por fotos de esta presentación.' : '');
-  $('modal-note').textContent = noteText;
-  $('modal-note').hidden = !noteText;
-  $('message').textContent = 'Agregá al carrito o enviá tu consulta por WhatsApp.';
-  $('copy').textContent = 'Copiar consulta';
+  $('modal-note').textContent = [p.note, !p.photos.length ? 'Consultanos por fotos de esta presentación.' : ''].filter(Boolean).join(' ');
+  $('modal-note').hidden = !$('modal-note').textContent;
+  $('add-status').textContent = bag[p.id] ? 'Ya agregaste esta presentación a tu carrito.' : '';
   $('gallery').hidden = !p.photos.length;
-  dialog.classList.toggle('no-gallery', !p.photos.length);
+  productDialog.classList.toggle('no-photo', !p.photos.length);
   $('thumbs').replaceChildren();
-  for (const [i, num] of p.photos.entries()) {
-    if (p.photos.length < 2) break;
-    const b = el('button', 'thumb');
-    b.type = 'button';
-    b.setAttribute('aria-label', 'Ver foto ' + (i + 1));
-    const img = el('img');
-    img.src = photo(num, 'webp');
-    img.alt = '';
-    img.loading = 'lazy';
-    b.append(img);
-    b.addEventListener('click', () => { index = i; showPhoto(); });
-    $('thumbs').append(b);
+  if (p.photos.length > 1) for (const [i,n] of p.photos.entries()) {
+    const b = el('button','thumb'); b.type='button'; b.setAttribute('aria-label','Ver foto '+(i+1));
+    const img = el('img'); img.src = BASE + 'photos/' + n + '.webp'; img.alt=''; b.append(img);
+    b.addEventListener('click', ()=>{ photoIndex=i; showPhoto(); }); $('thumbs').append(b);
   }
   if (p.photos.length) showPhoto();
-  $('wa-product').href = waUrlForProduct(p);
-  syncAddButtons();
-  dialog.showModal();
-  document.body.style.overflow = 'hidden';
-  $('close').focus();
-}
-function toast(message) {
-  $('toast').textContent = message;
-  $('toast').hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $('toast').hidden = true, 2800);
-}
-async function copyText(value) {
-  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(value); return true; } } catch {}
-  const t = el('textarea');
-  t.value = value; t.style.position = 'fixed'; t.style.opacity = '0';
-  (dialog.open ? dialog : document.body).append(t);
-  t.select();
-  let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove(); return ok;
+  $('wa-product').href = waProductUrl(p);
+  updateQty();
+  productDialog.showModal();
+  document.body.style.overflow='hidden';
 }
 
-/* Modal */
-$('close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('close', () => { document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); current = null; });
-dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-dialog.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft') { e.preventDefault(); movePhoto(-1); }
-  else if (e.key === 'ArrowRight') { e.preventDefault(); movePhoto(1); }
-});
-$('prev').addEventListener('click', () => movePhoto(-1));
-$('next').addEventListener('click', () => movePhoto(1));
-let startX = null;
-$('full').addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
-$('full').addEventListener('touchend', e => {
-  if (startX !== null) { const diff = e.changedTouches[0].clientX - startX; if (Math.abs(diff) > 45) movePhoto(diff < 0 ? 1 : -1); startX = null; }
-}, { passive: true });
-
-$('add-modal').addEventListener('click', () => {
-  if (!current) return;
-  addToCart(current.id, true);
-  $('message').textContent = 'Agregado al carrito. Podés seguir mirando o enviar tu pedido por WhatsApp.';
-});
-$('copy').addEventListener('click', async () => {
-  if (!current) return;
-  const msg = '¡Hola, Planta Zen! Me interesa ' + current.name + ' en maceta ' + current.pot + ' (' + formatPriceMsg(current.priceCents) + '). ¿Sigue disponible?';
-  if (await copyText(msg)) { $('copy').textContent = 'Consulta copiada'; $('message').textContent = 'Pegá tu consulta en el chat de Instagram o WhatsApp.'; }
-  else $('message').textContent = msg;
-});
-
-/* Cart drawer */
-const cartOverlay = $('cart-overlay');
-const cartDrawer = $('cart-drawer');
-function openCart() {
-  cartOverlay.classList.add('open');
-  cartDrawer.classList.add('open');
-  cartOverlay.setAttribute('aria-hidden', 'false');
-  cartDrawer.setAttribute('aria-hidden', 'false');
-  $('cart-open').setAttribute('aria-expanded', 'true');
-  document.body.style.overflow = 'hidden';
+function renderBag(){
+  const entries = plants.filter(p => bag[p.id] > 0);
+  $('bag-items').replaceChildren();
+  if (!entries.length) $('bag-items').append(el('p','note','Todavía no agregaste plantas a tu carrito.'));
+  let total = 0;
+  for (const p of entries) {
+    total += p.priceCents * bag[p.id];
+    const row = el('div','bag-item');
+    const info = el('div');
+    info.append(el('strong','',p.name), el('p','',p.pot), el('p','', bag[p.id] + ' × ' + money(p.priceCents)));
+    const remove = el('button','item-remove','Quitar'); remove.type='button'; remove.setAttribute('aria-label','Quitar una unidad de '+p.name);
+    remove.addEventListener('click', ()=>{ bag[p.id]--; if(!bag[p.id]) delete bag[p.id]; saveBag(); renderBag(); });
+    row.append(info, remove); $('bag-items').append(row);
+  }
+  $('bag-total').textContent = 'Total estimado · ' + money(total);
+  $('copy-order').disabled = !entries.length;
+  const wa = $('wa-checkout');
+  wa.href = waCheckoutUrl();
+  wa.setAttribute('aria-disabled', entries.length ? 'false' : 'true');
+  $('order-status').textContent = 'El pago y la entrega se coordinan por WhatsApp. Sin pagos online.';
 }
-function closeCart() {
-  cartOverlay.classList.remove('open');
-  cartDrawer.classList.remove('open');
-  cartOverlay.setAttribute('aria-hidden', 'true');
-  cartDrawer.setAttribute('aria-hidden', 'true');
-  $('cart-open').setAttribute('aria-expanded', 'false');
-  if (!dialog.open) document.body.style.overflow = '';
+
+async function copyText(text){
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch {}
+  const t = el('textarea'); t.value=text; t.style.position='fixed'; t.style.opacity='0';
+  (document.querySelector('dialog[open]') || document.body).append(t); t.select(); let ok=false; try { ok = document.execCommand('copy'); } catch {} t.remove(); return ok;
 }
-$('cart-open').addEventListener('click', () => cartDrawer.classList.contains('open') ? closeCart() : (renderCart(), openCart()));
-$('cart-close').addEventListener('click', closeCart);
-$('cart-continue').addEventListener('click', closeCart);
-cartOverlay.addEventListener('click', closeCart);
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cartDrawer.classList.contains('open') && !dialog.open) closeCart(); });
 
-document.addEventListener('click', (e) => {
-  const t = e.target;
-  if (!(t instanceof Element)) return;
-  const inc = t.closest('[data-qty-inc]');
-  if (inc) { const id = inc.getAttribute('data-qty-inc'); setQty(id, (cart[id] || 0) + 1); return; }
-  const dec = t.closest('[data-qty-dec]');
-  if (dec) { const id = dec.getAttribute('data-qty-dec'); setQty(id, (cart[id] || 0) - 1); return; }
-  const rem = t.closest('[data-remove]');
-  if (rem) { setQty(rem.getAttribute('data-remove'), 0); return; }
-});
-
-/* Filters */
+for (const a of document.querySelectorAll('a[href="#inicio"]')) a.addEventListener('click', ()=>{ $('find').value=''; render(); });
 $('find').addEventListener('input', render);
 $('sort').addEventListener('change', render);
-
-/* Share */
-$('share').addEventListener('click', async () => {
-  if (navigator.share) { try { await navigator.share({ title: 'Planta Zen · Catálogo', url: location.href }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  if (await copyText(location.href)) toast('Enlace copiado'); else toast('Copiá el enlace desde la barra de direcciones.');
+$('minus').addEventListener('click', ()=>{ quantity = Math.max(1, quantity-1); updateQty(); });
+$('plus').addEventListener('click', ()=>{ if(current && quantity < current.available - (bag[current.id]||0)) quantity++; updateQty(); });
+$('add').addEventListener('click', ()=>{
+  if(!current) return;
+  const n = Math.min(quantity, current.available - (bag[current.id]||0));
+  if(n <= 0) return;
+  bag[current.id] = (bag[current.id]||0) + n;
+  saveBag(); quantity = 1; updateQty();
+  $('add-status').textContent = 'Agregado al carrito.';
+});
+$('prev').addEventListener('click', ()=>movePhoto(-1));
+$('next').addEventListener('click', ()=>movePhoto(1));
+productDialog.addEventListener('keydown', e=>{ if(e.key==='ArrowLeft'){ e.preventDefault(); movePhoto(-1); } else if(e.key==='ArrowRight'){ e.preventDefault(); movePhoto(1); } });
+let touchX=null;
+$('full').addEventListener('touchstart', e=>touchX=e.touches[0].clientX, {passive:true});
+$('full').addEventListener('touchend', e=>{ if(touchX!==null){ const d=e.changedTouches[0].clientX-touchX; if(Math.abs(d)>45) movePhoto(d<0?1:-1); touchX=null; } }, {passive:true});
+$('bag-open').addEventListener('click', ()=>{ renderBag(); bagDialog.showModal(); document.body.style.overflow='hidden'; });
+for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('click', ()=>b.closest('dialog').close());
+for (const d of [productDialog, bagDialog]) {
+  d.addEventListener('click', e=>{ if(e.target===d){ const r=d.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) d.close(); } });
+  d.addEventListener('close', ()=>{ if(!document.querySelector('dialog[open]')) document.body.style.overflow=''; });
+  d.addEventListener('toggle', ()=>{ if(d.open) document.body.style.overflow='hidden'; });
+}
+$('copy-order').addEventListener('click', async ()=>{
+  const entries = plants.filter(p => bag[p.id] > 0);
+  if(!entries.length) return;
+  const lines = ['Hola Planta Zen! Quiero pedir:'];
+  let total = 0;
+  for (const p of entries) { total += p.priceCents * bag[p.id]; lines.push('- ' + p.name + ' (' + p.pot + ') x' + bag[p.id] + ' (' + moneyMsg(p.priceCents) + ')'); }
+  lines.push('Total: ' + moneyMsg(total)); lines.push(''); lines.push('Nombre: '); lines.push('Entrega/retiro: ');
+  const msg = lines.join('\n');
+  $('order-status').textContent = await copyText(msg) ? 'Consulta copiada. Pegala en WhatsApp.' : msg;
+});
+$('hero-open').addEventListener('click', ()=>openProduct(byId('p18')));
+$('share').addEventListener('click', async ()=>{
+  const notify = (message)=>{ const t=$('toast'); t.textContent=message; t.hidden=false; setTimeout(()=>t.hidden=true,3000); };
+  const url = location.href.split('#')[0];
+  if (location.protocol === 'file:') { notify('Para compartir el enlace, abrí la versión publicada.'); return; }
+  if (navigator.share) { try { await navigator.share({title:'Planta Zen · Catálogo', url}); return; } catch(e) { if(e.name==='AbortError') return; } }
+  if (await copyText(url)) notify('Enlace copiado'); else notify('Copiá el enlace desde la barra de direcciones.');
 });
 
-/* Init */
-loadCart();
-render();
-renderCart();
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const observer = 'IntersectionObserver' in window && !reducedMotion.matches ? new IntersectionObserver(entries=>{
+  for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+},{rootMargin:'0px 0px 45px 0px',threshold:.05}) : null;
+function revealCards(){
+  if(!observer) return;
+  observer.disconnect();
+  for (const card of document.querySelectorAll('.product,.compact')) {
+    if (card.getBoundingClientRect().top > innerHeight + 45) { card.classList.add('reveal-ready'); observer.observe(card); }
+  }
+}
+const art = document.querySelector('.hero-art');
+if (!reducedMotion.matches && art) {
+  let frame=0, dx=0, dy=0;
+  art.addEventListener('pointermove', e=>{
+    if(e.pointerType!=='mouse'||reducedMotion.matches) return;
+    const r=art.getBoundingClientRect(); dx=((e.clientX-r.left)/r.width-.5)*12; dy=((e.clientY-r.top)/r.height-.5)*9;
+    if(!frame) frame=requestAnimationFrame(()=>{ art.style.setProperty('--mx', dx+'px'); art.style.setProperty('--my', dy+'px'); frame=0; });
+  });
+  art.addEventListener('pointerleave', ()=>{ if(frame) cancelAnimationFrame(frame); frame=0; art.style.setProperty('--mx','0px'); art.style.setProperty('--my','0px'); });
+}
+saveBag(); render();
 </script>
 </body>
 </html>
