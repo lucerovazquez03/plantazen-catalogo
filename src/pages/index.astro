@@ -169,6 +169,15 @@ dialog::backdrop{background:rgba(21,38,26,.52);backdrop-filter:blur(3px)}
 .detail-info .care{font-size:16px}
 .quantity{display:flex;align-items:center;gap:12px;margin:13px 0}
 .quantity button,.item-remove{border:1px solid var(--line);background:var(--soft);padding:5px 10px;border-radius:7px}
+.variant-picker{margin:12px 0 6px}
+.variant-label{font-size:13px;color:var(--muted);margin:0 0 8px}
+.variant-label .req{color:#7a6a5a}
+.variant-options{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.variant-dot{width:34px;height:34px;border-radius:999px;border:2px solid #d8ddd5;padding:0;background:var(--dot);box-shadow:inset 0 0 0 3px #fff;cursor:pointer;transition:transform .15s,border-color .15s}
+.variant-dot:hover{transform:scale(1.06)}
+.variant-dot[aria-checked="true"]{border-color:var(--green);box-shadow:inset 0 0 0 3px #fff,0 0 0 2px rgba(47,93,58,.18)}
+.variant-dot:focus-visible{outline:3px solid #8fb29a;outline-offset:2px}
+.variant-selected{font-size:13px;color:var(--green);margin:8px 0 0;min-height:1.2em}
 .text-link{display:inline-block;color:var(--green);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-top:12px}
 .status{font-size:14px;color:var(--green);margin:8px 0 0}
 #product-dialog.no-photo,#bag-dialog{width:min(520px,calc(100% - 28px))}
@@ -295,6 +304,11 @@ dialog::backdrop{background:rgba(21,38,26,.52);backdrop-filter:blur(3px)}
         <h2 id="modal-name"></h2>
         <p class="pot" id="modal-pot"></p>
         <p class="price" id="modal-price"></p>
+        <div class="variant-picker" id="variant-picker" hidden>
+          <p class="variant-label" id="variant-label">Color de maceta <span class="req">(elegí uno)</span></p>
+          <div class="variant-options" id="variant-options" role="radiogroup" aria-label="Color de maceta"></div>
+          <p class="variant-selected" id="variant-selected" aria-live="polite"></p>
+        </div>
         <p class="care" id="modal-care"></p>
         <p class="note" id="modal-note" hidden></p>
         <div class="quantity"><button id="minus" type="button" aria-label="Quitar una unidad">−</button><span id="qty">1</span><button id="plus" type="button" aria-label="Agregar una unidad">+</button></div>
@@ -325,17 +339,39 @@ const BASE = base || '/';
 const money = (cents) => '$\u00a0' + new Intl.NumberFormat('es-AR',{minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2}).format(cents/100);
 const moneyMsg = (cents) => '$' + new Intl.NumberFormat('es-AR',{minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2}).format(cents/100);
 const normalize = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const featured = ['p20','p21','p9','p11','p24','p17','p10','p12','p18','p15','p16','p19','p25','p13','p14','p22','p23','p26'];
+const featured = ['p20','p21','p9','p11','p24','p17','p12','p18','p15','p19','p25','p13','p22','p23','p26'];
 const productDialog = $('product-dialog');
 const bagDialog = $('bag-dialog');
 const byId = (id) => plants.find(p => p.id === id);
-let current = null, photoIndex = 0, quantity = 1, bag = {};
+let current = null, photoIndex = 0, quantity = 1, bag = {}, selectedVariant = null;
+
+function activeVariant(p){ return (p && p.variants) ? (p.variants.find(v=>v.key===selectedVariant) || null) : null; }
+function currentPhotos(p){ const v=activeVariant(p); return (v && v.photos && v.photos.length) ? v.photos : (p.photos || []); }
+function currentPot(p){ const v=activeVariant(p); return (v && v.pot) ? v.pot : p.pot; }
+function currentNote(p){ const v=activeVariant(p); return [p.note, v && v.note].filter(Boolean).join(' '); }
+function currentPrice(p){ const v=activeVariant(p); return (v && v.priceCents!=null) ? v.priceCents : p.priceCents; }
+function currentAvailable(p){ const v=activeVariant(p); return (v && v.available!=null) ? v.available : p.available; }
+function cartKey(p){ const v=activeVariant(p); return v ? (p.id + '__' + v.key) : p.id; }
+function cartLabel(p, key){
+  if(!p.variants) return {name:p.name, pot:p.pot, priceCents:p.priceCents};
+  const v = p.variants.find(x => p.id+'__'+x.key === key) || p.variants.find(x => x.key === key);
+  return {name:p.name + (v ? ' · ' + v.label : ''), pot: v ? v.pot : p.pot, priceCents: (v && v.priceCents!=null)?v.priceCents:p.priceCents};
+}
 
 try {
   const saved = JSON.parse(localStorage.getItem('planta-zen-selection') || '{}');
   for (const p of plants) {
-    const n = saved[p.id];
-    if (Number.isInteger(n) && n > 0) bag[p.id] = Math.min(n, p.available);
+    if (p.variants) {
+      for (const v of p.variants) {
+        const k = p.id + '__' + v.key;
+        const n = saved[k];
+        const avail = (v.available!=null)?v.available:p.available;
+        if (Number.isInteger(n) && n > 0) bag[k] = Math.min(n, avail);
+      }
+    } else {
+      const n = saved[p.id];
+      if (Number.isInteger(n) && n > 0) bag[p.id] = Math.min(n, p.available);
+    }
   }
 } catch {}
 
@@ -348,15 +384,31 @@ function saveBag(){
   $('bag-open').setAttribute('aria-label', 'Abrir carrito' + (n ? ', ' + n + ' unidades' : ''));
 }
 
+function bagEntries(){
+  const out = [];
+  for (const p of plants) {
+    if (p.variants) {
+      for (const v of p.variants) {
+        const k = p.id + '__' + v.key;
+        const qty = bag[k] || 0;
+        if (qty > 0) out.push({key:k, name:p.name + ' · ' + v.label, pot:v.pot, priceCents:(v.priceCents!=null?v.priceCents:p.priceCents), qty});
+      }
+    } else {
+      const qty = bag[p.id] || 0;
+      if (qty > 0) out.push({key:p.id, name:p.name, pot:p.pot, priceCents:p.priceCents, qty});
+    }
+  }
+  return out;
+}
+
 function waCheckoutUrl(){
-  const entries = plants.filter(p => bag[p.id] > 0);
+  const entries = bagEntries();
   if (!entries.length) return 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent('Hola Planta Zen! Quería hacer una consulta 🌿');
   const lines = ['Hola Planta Zen! Quiero pedir:'];
   let total = 0;
-  for (const p of entries) {
-    const qty = bag[p.id];
-    total += p.priceCents * qty;
-    lines.push('- ' + p.name + ' (' + p.pot + ') x' + qty + ' (' + moneyMsg(p.priceCents) + ')');
+  for (const e of entries) {
+    total += e.priceCents * e.qty;
+    lines.push('- ' + e.name + ' (' + e.pot + ') x' + e.qty + ' (' + moneyMsg(e.priceCents) + ')');
   }
   lines.push('Total: ' + moneyMsg(total));
   lines.push('');
@@ -365,7 +417,11 @@ function waCheckoutUrl(){
   return 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(lines.join('\n'));
 }
 function waProductUrl(p){
-  const msg = 'Hola Planta Zen! Quiero pedir:\n- ' + p.name + ' (' + p.pot + ') x1 (' + moneyMsg(p.priceCents) + ')\nTotal: ' + moneyMsg(p.priceCents) + '\n\nNombre: \nEntrega/retiro: ';
+  const v = activeVariant(p);
+  const name = p.name + (v ? ' · ' + v.label : '');
+  const pot = currentPot(p);
+  const price = currentPrice(p);
+  const msg = 'Hola Planta Zen! Quiero pedir:\n- ' + name + ' (' + pot + ') x1 (' + moneyMsg(price) + ')\nTotal: ' + moneyMsg(price) + '\n\nNombre: \nEntrega/retiro: ';
   return 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg);
 }
 
@@ -401,60 +457,114 @@ function render(){
 }
 
 function showPhoto(){
-  if(!current || !current.photos.length) return;
-  const n = current.photos[photoIndex];
+  if(!current) return;
+  const photos = currentPhotos(current);
+  if(!photos.length) return;
+  const n = photos[photoIndex];
   $('full').src = BASE + 'photos/' + n + '.jpg';
   $('full').alt = current.name + ' · foto ' + (photoIndex+1);
-  $('prev').hidden = $('next').hidden = current.photos.length < 2;
+  $('prev').hidden = $('next').hidden = photos.length < 2;
   [...$('thumbs').children].forEach((b,i)=>b.setAttribute('aria-current', String(i===photoIndex)));
 }
-function movePhoto(d){ if(!current || current.photos.length < 2) return; photoIndex = (photoIndex + d + current.photos.length) % current.photos.length; showPhoto(); }
-function updateQty(){
+function movePhoto(d){ if(!current) return; const photos=currentPhotos(current); if(photos.length < 2) return; photoIndex = (photoIndex + d + photos.length) % photos.length; showPhoto(); }
+
+function renderGallery(){
   if(!current) return;
-  const remaining = current.available - (bag[current.id]||0);
-  $('qty').textContent = quantity;
-  document.querySelector('.quantity').hidden = !remaining;
-  $('minus').disabled = quantity <= 1 || !remaining;
-  $('plus').disabled = quantity >= remaining;
-  $('add').disabled = !remaining;
-  $('add').textContent = remaining ? 'Agregar al carrito' : 'En tu carrito';
-}
-function openProduct(p){
-  current = p; photoIndex = 0; quantity = 1;
-  $('modal-name').textContent = p.name;
-  $('modal-pot').textContent = p.pot;
-  $('modal-price').textContent = money(p.priceCents);
-  $('modal-care').textContent = p.care;
-  $('modal-note').textContent = [p.note, !p.photos.length ? 'Consultanos por fotos de esta presentación.' : ''].filter(Boolean).join(' ');
-  $('modal-note').hidden = !$('modal-note').textContent;
-  $('add-status').textContent = bag[p.id] ? 'Ya agregaste esta presentación a tu carrito.' : '';
-  $('gallery').hidden = !p.photos.length;
-  productDialog.classList.toggle('no-photo', !p.photos.length);
+  const photos = currentPhotos(current);
+  $('gallery').hidden = !photos.length;
+  productDialog.classList.toggle('no-photo', !photos.length);
   $('thumbs').replaceChildren();
-  if (p.photos.length > 1) for (const [i,n] of p.photos.entries()) {
+  if (photos.length > 1) for (const [i,n] of photos.entries()) {
     const b = el('button','thumb'); b.type='button'; b.setAttribute('aria-label','Ver foto '+(i+1));
     const img = el('img'); img.src = BASE + 'photos/' + n + '.webp'; img.alt=''; b.append(img);
     b.addEventListener('click', ()=>{ photoIndex=i; showPhoto(); }); $('thumbs').append(b);
   }
-  if (p.photos.length) showPhoto();
-  $('wa-product').href = waProductUrl(p);
+  photoIndex = 0;
+  if (photos.length) showPhoto();
+}
+
+function renderVariants(){
+  if(!current) return;
+  const wrap = $('variant-picker');
+  const opts = $('variant-options');
+  const has = !!(current.variants && current.variants.length);
+  wrap.hidden = !has;
+  opts.replaceChildren();
+  if (!has) { $('variant-selected').textContent=''; return; }
+  for (const v of current.variants) {
+    const b = el('button','variant-dot');
+    b.type='button';
+    b.setAttribute('role','radio');
+    b.setAttribute('aria-checked', String(selectedVariant===v.key));
+    b.setAttribute('aria-label', v.label);
+    b.title = v.label;
+    b.style.setProperty('--dot', v.color || '#ddd');
+    b.addEventListener('click', ()=>{
+      selectedVariant = v.key;
+      quantity = 1;
+      renderVariants();
+      renderProductDetails();
+    });
+    opts.append(b);
+  }
+  $('variant-selected').textContent = selectedVariant ? ('Seleccionado: ' + (activeVariant(current)?.label || '')) : 'Seleccioná un color para continuar.';
+}
+
+function renderProductDetails(){
+  if(!current) return;
+  const hasVariants = !!(current.variants && current.variants.length);
+  const v = activeVariant(current);
+  $('modal-pot').textContent = currentPot(current);
+  $('modal-price').textContent = money(currentPrice(current));
+  const note = [currentNote(current), !currentPhotos(current).length ? 'Consultanos por fotos de esta presentación.' : ''].filter(Boolean).join(' ');
+  $('modal-note').textContent = note;
+  $('modal-note').hidden = !note;
+  $('wa-product').href = waProductUrl(current);
+  const k = (hasVariants && !v) ? null : cartKey(current);
+  $('add-status').textContent = (k && bag[k]) ? 'Ya agregaste esta presentación a tu carrito.' : (hasVariants && !v ? 'Elegí un color de maceta para agregar al carrito.' : '');
+  renderGallery();
   updateQty();
+}
+
+function updateQty(){
+  if(!current) return;
+  const hasVariants = !!(current.variants && current.variants.length);
+  const v = activeVariant(current);
+  const needsVariant = hasVariants && !v;
+  const avail = currentAvailable(current);
+  const k = cartKey(current);
+  const remaining = Math.max(0, avail - (bag[k]||0));
+  $('qty').textContent = quantity;
+  document.querySelector('.quantity').hidden = needsVariant || !remaining;
+  $('minus').disabled = quantity <= 1 || !remaining || needsVariant;
+  $('plus').disabled = quantity >= remaining || needsVariant;
+  $('add').disabled = needsVariant || !remaining;
+  $('add').textContent = needsVariant ? 'Elegí un color' : (remaining ? 'Agregar al carrito' : 'En tu carrito');
+}
+function openProduct(p){
+  current = p; photoIndex = 0; quantity = 1; selectedVariant = null;
+  // auto-select if only one variant
+  if (p.variants && p.variants.length === 1) selectedVariant = p.variants[0].key;
+  $('modal-name').textContent = p.name;
+  $('modal-care').textContent = p.care;
+  renderVariants();
+  renderProductDetails();
   productDialog.showModal();
   document.body.style.overflow='hidden';
 }
 
 function renderBag(){
-  const entries = plants.filter(p => bag[p.id] > 0);
+  const entries = bagEntries();
   $('bag-items').replaceChildren();
   if (!entries.length) $('bag-items').append(el('p','note','Todavía no agregaste plantas a tu carrito.'));
   let total = 0;
-  for (const p of entries) {
-    total += p.priceCents * bag[p.id];
+  for (const e of entries) {
+    total += e.priceCents * e.qty;
     const row = el('div','bag-item');
     const info = el('div');
-    info.append(el('strong','',p.name), el('p','',p.pot), el('p','', bag[p.id] + ' × ' + money(p.priceCents)));
-    const remove = el('button','item-remove','Quitar'); remove.type='button'; remove.setAttribute('aria-label','Quitar una unidad de '+p.name);
-    remove.addEventListener('click', ()=>{ bag[p.id]--; if(!bag[p.id]) delete bag[p.id]; saveBag(); renderBag(); });
+    info.append(el('strong','',e.name), el('p','',e.pot), el('p','', e.qty + ' × ' + money(e.priceCents)));
+    const remove = el('button','item-remove','Quitar'); remove.type='button'; remove.setAttribute('aria-label','Quitar una unidad de '+e.name);
+    remove.addEventListener('click', ()=>{ bag[e.key]--; if(!bag[e.key]) delete bag[e.key]; saveBag(); renderBag(); });
     row.append(info, remove); $('bag-items').append(row);
   }
   $('bag-total').textContent = 'Total estimado · ' + money(total);
@@ -475,12 +585,15 @@ for (const a of document.querySelectorAll('a[href="#inicio"]')) a.addEventListen
 $('find').addEventListener('input', render);
 $('sort').addEventListener('change', render);
 $('minus').addEventListener('click', ()=>{ quantity = Math.max(1, quantity-1); updateQty(); });
-$('plus').addEventListener('click', ()=>{ if(current && quantity < current.available - (bag[current.id]||0)) quantity++; updateQty(); });
+$('plus').addEventListener('click', ()=>{ if(!current) return; if(current.variants && !activeVariant(current)) return; const k=cartKey(current); if(quantity < currentAvailable(current) - (bag[k]||0)) { quantity++; updateQty(); } });
 $('add').addEventListener('click', ()=>{
   if(!current) return;
-  const n = Math.min(quantity, current.available - (bag[current.id]||0));
+  if (current.variants && !activeVariant(current)) { $('add-status').textContent = 'Elegí un color de maceta para continuar.'; return; }
+  const k = cartKey(current);
+  const avail = currentAvailable(current);
+  const n = Math.min(quantity, avail - (bag[k]||0));
   if(n <= 0) return;
-  bag[current.id] = (bag[current.id]||0) + n;
+  bag[k] = (bag[k]||0) + n;
   saveBag(); quantity = 1; updateQty();
   $('add-status').textContent = 'Agregado al carrito.';
 });
@@ -498,11 +611,11 @@ for (const d of [productDialog, bagDialog]) {
   d.addEventListener('toggle', ()=>{ if(d.open) document.body.style.overflow='hidden'; });
 }
 $('copy-order').addEventListener('click', async ()=>{
-  const entries = plants.filter(p => bag[p.id] > 0);
+  const entries = bagEntries();
   if(!entries.length) return;
   const lines = ['Hola Planta Zen! Quiero pedir:'];
   let total = 0;
-  for (const p of entries) { total += p.priceCents * bag[p.id]; lines.push('- ' + p.name + ' (' + p.pot + ') x' + bag[p.id] + ' (' + moneyMsg(p.priceCents) + ')'); }
+  for (const e of entries) { total += e.priceCents * e.qty; lines.push('- ' + e.name + ' (' + e.pot + ') x' + e.qty + ' (' + moneyMsg(e.priceCents) + ')'); }
   lines.push('Total: ' + moneyMsg(total)); lines.push(''); lines.push('Nombre: '); lines.push('Entrega/retiro: ');
   const msg = lines.join('\n');
   $('order-status').textContent = await copyText(msg) ? 'Consulta copiada. Pegala en WhatsApp.' : msg;

@@ -1,3 +1,14 @@
+export type ProductVariant = {
+  key: string;
+  label: string;
+  pot: string;
+  color: string;
+  priceCents?: number;
+  photos?: number[];
+  note?: string;
+  available?: number;
+};
+
 export type Product = {
   id: string;
   name: string;
@@ -7,6 +18,7 @@ export type Product = {
   note: string;
   priceCents: number;
   available: number;
+  variants?: ProductVariant[];
 };
 
 /**
@@ -15,13 +27,17 @@ export type Product = {
  * photos = números de archivo en public/photos/ (existen .webp y .jpg).
  */
 export const products: Product[] = [
-  { "id": "p9", "name": "Calathea Triostar", "pot": "Venecia N.º 14 · rosa", "care": "Luz indirecta abundante. Regá al empezar a secarse la superficie; agradece humedad ambiental.", "photos": [2, 1, 7, 3, 4], "note": "", "priceCents": 1540000, "available": 1 },
-  { "id": "p10", "name": "Calathea Triostar", "pot": "Venecia N.º 14 · beige", "care": "Luz indirecta abundante. Regá al empezar a secarse la superficie; agradece humedad ambiental.", "photos": [34], "note": "", "priceCents": 1540000, "available": 1 },
+  { "id": "p9", "name": "Calathea Triostar", "pot": "Venecia N.º 14", "care": "Luz indirecta abundante. Regá al empezar a secarse la superficie; agradece humedad ambiental.", "photos": [2, 1, 7, 3, 4], "note": "", "priceCents": 1540000, "available": 1, "variants": [
+    { "key": "rosa", "label": "Rosa", "pot": "Venecia N.º 14 · rosa", "color": "#d89aaa", "photos": [2, 1, 7, 3, 4], "available": 1 },
+    { "key": "beige", "label": "Beige", "pot": "Venecia N.º 14 · beige", "color": "#d8c7a8", "photos": [34], "available": 1 }
+  ] },
   { "id": "p11", "name": "Calathea Mil Rayas", "pot": "Venecia N.º 14 · blanca", "care": "Luz indirecta suave. Mantené el sustrato ligeramente húmedo, sin encharcar.", "photos": [10, 8, 11, 14, 5, 6, 9], "note": "", "priceCents": 1540000, "available": 1 },
   { "id": "p12", "name": "Mariana", "pot": "Venecia N.º 14 · blanca", "care": "Luz indirecta. Regá cuando se seque la capa superior y evitá corrientes frías.", "photos": [35], "note": "", "priceCents": 2765000, "available": 1 },
   { "id": "p13", "name": "Singonio Pink", "pot": "Venecia N.º 14 · negra", "care": "Buena luz indirecta para conservar el rosa. Regá cuando se seque la superficie.", "photos": [101, 102, 103, 104], "note": "", "priceCents": 1277500, "available": 1 },
-  { "id": "p15", "name": "Zamioculca negra", "pot": "Milán N.º 16 · azul", "care": "Tolera luz indirecta moderada. Regá únicamente cuando el sustrato esté seco.", "photos": [38], "note": "Maceta azul, a la izquierda.", "priceCents": 1750000, "available": 1 },
-  { "id": "p16", "name": "Zamioculca negra", "pot": "Milán N.º 16 · rosa", "care": "Tolera luz indirecta moderada. Regá únicamente cuando el sustrato esté seco.", "photos": [38], "note": "Maceta rosa, a la derecha.", "priceCents": 1750000, "available": 1 },
+  { "id": "p15", "name": "Zamioculca negra", "pot": "Milán N.º 16", "care": "Tolera luz indirecta moderada. Regá únicamente cuando el sustrato esté seco.", "photos": [38], "note": "", "priceCents": 1750000, "available": 1, "variants": [
+    { "key": "azul", "label": "Azul", "pot": "Milán N.º 16 · azul", "color": "#6f93b8", "photos": [38], "note": "Maceta azul, a la izquierda.", "available": 1 },
+    { "key": "rosa", "label": "Rosa", "pot": "Milán N.º 16 · rosa", "color": "#d89aaa", "photos": [38], "note": "Maceta rosa, a la derecha.", "available": 1 }
+  ] },
   { "id": "p17", "name": "Palmito", "pot": "Milán N.º 16 · azul", "care": "Luz indirecta. Regá cuando la superficie se seque; evitá el sol intenso.", "photos": [16, 13, 12, 15, 17, 18, 19, 20], "note": "", "priceCents": 1575000, "available": 1 },
   { "id": "p18", "name": "Cordatum", "pot": "Milán N.º 16 · beige", "care": "Luz indirecta. Regá cuando se seque la capa superior; ideal para colgar.", "photos": [36, 37], "note": "", "priceCents": 1225000, "available": 1 },
   { "id": "p19", "name": "Peruviano", "pot": "Cerámica blanca con patas", "care": "Luz indirecta abundante. Regá cuando se seque la superficie; agradece humedad.", "photos": [22, 21, 23, 24, 25, 27], "note": "", "priceCents": 2371250, "available": 1 },
